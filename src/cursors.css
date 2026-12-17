@@ -1,0 +1,23 @@
+/* 箭尖与指尖分别是点击位置；角色位于热点右下方。 */
+@media (any-pointer: fine) {
+  :root[data-theme="yukino"] {
+    --cursor: url("./cursors/yukino-normal.png") 2 2, auto;
+    --pointer: url("./cursors/yukino-link.png") 6 2, pointer;
+  }
+  :root[data-theme="mahiru"] {
+    --cursor: url("./cursors/mahiru-normal.png") 2 2, auto;
+    --pointer: url("./cursors/mahiru-link.png") 6 2, pointer;
+  }
+  :root[data-theme="yui"] {
+    --cursor: url("./cursors/yui-normal.png") 2 2, auto;
+    --pointer: url("./cursors/yui-link.png") 6 2, pointer;
+  }
+  :root[data-theme="iroha"] {
+    --cursor: url("./cursors/iroha-normal.png") 2 2, auto;
+    --pointer: url("./cursors/iroha-link.png") 6 2, pointer;
+  }
+}
+
+html { cursor: var(--cursor, auto); }
+a, button { cursor: var(--pointer, pointer); }
+input[type="search"] { cursor: text; }

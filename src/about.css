@@ -1,0 +1,164 @@
+.about {
+  container: journal / inline-size;
+  --thread: color-mix(in srgb, var(--primary) 32%, transparent);
+  --wash: color-mix(in srgb, var(--primary) 16%, transparent);
+}
+.about .paper {
+  position: relative; isolation: isolate;
+  padding: clamp(24px, 3.8cqw, 31px);
+  border-color: var(--wash);
+}
+.paper::before {
+  content: ""; position: absolute; inset: 8px; z-index: -1;
+  border: 1px dashed var(--thread); border-radius: calc(var(--radius) - 7px);
+}
+.chapter-label {
+  display: flex; align-items: center; gap: 9px;
+  font: 600 11px/1.45 Georgia, 'Times New Roman', serif;
+  letter-spacing: .16em; color: var(--accent);
+}
+.chapter-label span { opacity: .58; }
+.chapter-label svg { color: var(--primary); }
+.chapter h2 {
+  width: fit-content; margin: 8px 0 11px; font-size: clamp(18px, 2.45cqw, 20px);
+  font-weight: 720; line-height: 1.45; letter-spacing: .02em;
+}
+.paper .story { color: var(--body); font-size: 15px; line-height: 1.87; text-wrap: pretty; }
+
+/* 个人名片：点阵纸、记号笔和胶带相片 */
+.about .profile {
+  display: grid; grid-template-columns: minmax(0, 1fr) 29%;
+  column-gap: 4.5%; align-items: center; padding-bottom: 20px;
+  background-image:
+    linear-gradient(100deg, var(--surface) 30%, transparent 90%),
+    radial-gradient(var(--wash) .95px, transparent 1.15px),
+    linear-gradient(120deg, transparent 50%, var(--soft));
+  background-size: auto, 15px 15px, auto;
+}
+.profile h2 {
+  font-size: clamp(21px, 3cqw, 25px);
+  background: linear-gradient(transparent 69%, var(--wash) 69% 92%, transparent 92%);
+}
+.interests { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 15px; }
+.interests li {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 12.5px; font-weight: 510; color: var(--accent);
+  background: var(--soft); border-radius: 7px; padding: 5px 9px;
+}
+.desk-photo {
+  grid-column: 2; grid-row: 1 / 3; align-self: center;
+  position: relative; margin: 0 6px 6px 0; padding: 8px 8px 0;
+  background: #fffefa; color: #4a4659; transform: rotate(4deg);
+  border: 1px solid #5857751c; border-radius: 3px;
+  box-shadow: 1px 5px 7px #37366814, 3px 12px 24px #37366814;
+}
+.desk-photo img { width: 100%; aspect-ratio: 1.22; object-fit: cover; object-position: 57% center; }
+.desk-photo figcaption {
+  display: flex; justify-content: center; align-items: center; gap: 8px;
+  padding-block: 10px 12px; white-space: nowrap; font: italic clamp(12px, 1.95cqw, 16px)/1.2 Georgia, serif;
+}
+.desk-photo svg { color: var(--ink); transform: rotate(12deg); }
+.desk-photo::before {
+  content: ''; position: absolute; width: 46%; height: 23px;
+  left: 26%; top: -11px; transform: rotate(-10deg);
+  background: repeating-linear-gradient(45deg, #fff5 0 5px, transparent 5px 10px), color-mix(in srgb, var(--primary) 58%, white);
+  opacity: .8; box-shadow: 0 1px 2px #38395c11;
+}
+/* 贴纸按钮：固定点击范围，按压、弹圈和表情都不占用额外版面。 */
+.character-note { display: flex; align-items: center; gap: 14px; margin-top: 12px; }
+.chibi-button {
+  position: relative; isolation: isolate; flex: none; user-select: none;
+  width: 63px; height: 80px; border-radius: 18px; color: var(--accent);
+}
+.chibi-button img { width: 100%; height: 100%; object-fit: contain; transform: rotate(-4deg); }
+.chibi-button .chat-hint {
+  position: absolute; right: 0; bottom: 3px; padding: 2px;
+  background: var(--surface); border-radius: 50%; box-shadow: 0 1px 5px var(--thread);
+}
+.chibi-button:is(:hover, :focus-visible) .chat-hint { color: white; background: var(--ink); }
+.chibi-feedback, .chibi-feedback::before { position: absolute; inset: 0; pointer-events: none; }
+.chibi-feedback::before {
+  content: ''; z-index: -1; margin-block: 7px; border-radius: 46% 54% 50% 43%;
+  border: 2px solid var(--primary); background: var(--wash);
+  box-shadow: 0 0 0 5px var(--wash), inset 0 0 12px var(--surface);
+  animation: chibi-hit .38s cubic-bezier(.36,.07,.19,.97) both;
+}
+.hit-mark {
+  position: absolute; top: 3px; right: -7px; font: 22px/1 'Segoe UI Emoji', sans-serif;
+  filter: drop-shadow(0 1px 2px var(--surface)); animation: mark-pop .52s ease-out both;
+}
+.speech-slot { min-width: 0; }
+.speech {
+  position: relative; background: var(--soft); color: var(--body); transform-origin: left center;
+  border: 1px solid var(--thread); border-radius: 16px; padding: 12px 15px;
+  font-size: 14px; line-height: 1.7; text-wrap: pretty;
+}
+.speech::before {
+  content: ''; position: absolute; left: -6px; top: calc(50% - 6px);
+  width: 11px; height: 11px; transform: rotate(45deg);
+  border: solid; border-width: 0 0 1px 1px; border-color: inherit; background: inherit;
+}
+.speech strong { color: var(--accent); margin-right: .8em; white-space: nowrap; }
+.chibi-button:has(.chibi-feedback) + .speech-slot .speech { animation: speech-pop .38s ease-out; }
+@media (prefers-reduced-motion: no-preference) {
+  .character-note .chibi-button {
+    transform-origin: 50% 80%; transition: transform .3s cubic-bezier(.24,1.8,.4,1), filter .22s;
+  }
+  .chibi-button:is(:hover, :focus-visible) { transform: translateY(-2px) scale(1.045); }
+  .character-note .chibi-button:active {
+    transform: scale(.93,.88) rotate(-6deg); filter: brightness(1.16); transition-duration: 45ms;
+  }
+}
+@keyframes chibi-hit {
+  0% { opacity: 0; transform: scale(.8); }
+  20% { opacity: 1; transform: scale(.96,.82) rotate(-8deg); }
+  45% { opacity: .9; transform: scale(1.13,1.04) rotate(7deg); }
+  70% { opacity: .65; transform: scale(1.02,1.13) rotate(-4deg); }
+  100% { opacity: 0; transform: scale(1.2); }
+}
+@keyframes mark-pop {
+  0% { opacity: 0; transform: translate(-5px, 9px) scale(.3) rotate(-18deg); }
+  24% { opacity: 1; transform: translateY(-6px) scale(1.18) rotate(12deg); }
+  65% { opacity: 1; transform: translateY(-5px) scale(1) rotate(-5deg); }
+  100% { opacity: 0; transform: translateY(-15px) scale(.85) rotate(8deg); }
+}
+@keyframes speech-pop {
+  0% { transform: scale(.975,.93); }
+  25% { background-color: color-mix(in srgb, var(--primary) 16%, var(--soft)); border-color: var(--primary); }
+  50% { transform: scale(1.01,1.04); }
+  100% { transform: scale(1); }
+}
+
+/* 两张随笔页 */
+.about-stories { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.about-stories .paper { display: flex; flex-direction: column; align-items: flex-start; }
+.about-stories .story { margin-bottom: 18px; }
+.about-stories .text-action { margin-top: auto; font-size: 14px; }
+.about-stories .text-action svg { transition: transform .2s; }
+.about-stories .text-action:hover svg { transform: translateX(4px); }
+.about-stories .paper::after {
+  content: ''; position: absolute; top: -5px; right: 9%; width: 48px; height: 15px;
+  transform: rotate(7deg); background: color-mix(in srgb, var(--primary) 36%, transparent);
+}
+.about-stories .paper:last-child::after { transform: rotate(-6deg); background: #eab46766; }
+@container journal (max-width: 720px) {
+  .about .paper { padding: 23px; }
+  .about .profile { grid-template-columns: minmax(0, 1fr) 30%; gap: 0 4%; padding-bottom: 16px; }
+  .desk-photo { grid-row: 1; margin-right: 2px; padding: 6px 6px 0; }
+  .desk-photo figcaption { gap: 4px; padding-block: 9px; }
+  .character-note { grid-column: 1 / -1; }
+  .interests { gap: 6px; }
+  .interests li { font-size: 12px; padding: 4px 7px; }
+  .paper .story { font-size: 14px; }
+  .chapter-label { gap: 6px; font-size: 10px; }
+}
+@container journal (min-width: 541px) and (max-width: 635px) {
+  .interests { display: grid; grid-template-columns: repeat(2, max-content); }
+  .interests li { justify-content: center; }
+}
+@container journal (max-width: 540px) {
+  .about-stories, .about .profile { grid-template-columns: minmax(0,1fr); }
+  .desk-photo { grid-area: auto; margin: 30px auto 12px; width: min(210px, 85%); }
+  .character-note { gap: 10px; }
+  .chibi-button { width: 52px; }
+}

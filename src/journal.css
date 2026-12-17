@@ -1,0 +1,142 @@
+.filters { gap: clamp(5px, .7vw, 11px); }
+.filters button { font-size: 14px; color: var(--body); border-radius: 20px; padding: 6px 12px; min-width: 56px; line-height: 1.5; white-space: nowrap; }
+.filters button:hover { color: var(--accent); background: color-mix(in srgb, var(--surface) 66%, transparent); }
+.filters button[aria-pressed=true] { color: var(--accent); background: color-mix(in srgb, var(--primary) 14%, var(--surface)); font-weight: 630; }
+.post-card { overflow: hidden; min-height: 216px; }
+.post-card:hover { border-color: color-mix(in srgb, var(--primary) 16%, transparent); box-shadow: 0 7px 27px -4px #325a8b1a; }
+.post-cover { width: 35.1%; }
+.post-cover img { transition: transform .48s ease; }
+.post-cover img[data-post="1"] { object-position: 25% 50%; }
+.post-cover img[data-post="2"] { object-position: 80% 50%; }
+.post-card:has(h3 a:hover) .post-cover img { transform: scale(1.045); }
+.post-copy { padding: 23px 26px 20px; }
+.post-info { gap: 16px; font-size: 13px; font-weight: 420; color: var(--muted); line-height: 1.6; }
+.post-info > * { display: inline-flex; align-items: center; gap: 6px; }
+.badge { display: inline-flex; align-items: center; border-radius: 7px; color: var(--accent); background: var(--soft); font-size: 12px; font-weight: 550; line-height: 1.5; padding: 3px 9px; }
+.badge[data-category="动漫随笔"] { --badge: #397fdf; }
+.badge[data-category="前端折腾"] { --badge: #8360d5; }
+.badge[data-category="读书笔记"] { --badge: #b46a15; }
+.badge[data-category="日常碎片"] { --badge: #18866f; }
+.badge[data-category] { background-color: color-mix(in srgb, var(--badge, var(--primary)) 10%, var(--surface)); color: var(--badge,var(--accent)); }
+[data-mode="dark"] .badge[data-category] { color: color-mix(in srgb, var(--badge,var(--primary)) 53%, white); background-color: color-mix(in srgb, var(--badge, var(--primary)) 20%, var(--surface)); }
+.post-copy h3 { font-size: clamp(18px, 1.46vw, 21px); font-weight: 700; line-height: 1.55; margin: 11px 0 8px; text-wrap: balance; }
+.post-copy h3 a::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+.post-copy h3 a:hover { color: var(--accent); }
+.post-card:has(h3 a:focus-visible) { outline: 3px solid var(--primary); outline-offset: 3px; }
+.post-card h3 a:focus-visible { outline: 0; }
+.excerpt { color: var(--body); font-size: 14.5px; line-height: 1.85; margin-bottom: 16px; }
+.post-actions { margin-top: auto; gap: 20px; color: var(--muted); font-size: 13px; line-height: 1.7; }
+.tags { column-gap: 14px; }
+.hash { color: color-mix(in srgb, var(--muted) 78%, transparent); margin-right: 4px; }
+.like-button { font-variant-numeric: tabular-nums; min-height: 28px; padding: 2px 3px; margin-block: -2px; }
+.like-button:hover, .like-button[aria-pressed=true] { color: #eb597f; }
+.read-more { color: var(--accent); font-weight: 545; white-space: nowrap; }
+.read-more svg { transition: transform .2s; }
+.post-card:has(h3 a:hover) .read-more svg { transform: translateX(3px); }
+.current-books { margin-top: 21px; }
+.current-books img, .book-image { border-radius: 8px; box-shadow: 0 3px 8px #2c39461f; }
+.current-books a { color: var(--body); font-size: 13px; font-weight: 530; min-width: 0; }
+.current-books a:hover { transform: translateY(-3px); color: var(--accent); }
+
+/* 归档、书架 */
+.month { margin-top: 26px; }
+.month h3 { font-size: 16px; font-weight: 670; display: flex; align-items: center; gap: 8px; }
+.month h3::before, .prose h2::before { content: ''; display: inline-block; flex: none; width: 4px; height: 1em; background: var(--primary); border-radius: 8px; }
+.archive-link { font-size: 15px; padding: 16px 0; gap: 17px; border-bottom: 1px solid var(--line); }
+.archive-link time { font-size: 13px; }
+.archive-link:hover { color: var(--accent); }
+.shelf .section-bar { margin-bottom: 24px; }
+.book-row { gap: 24px; padding-block: 25px; border-top: 1px solid var(--line); }
+.book-row:last-child { padding-bottom: 0; }
+.book-row.highlight { background: linear-gradient(90deg, transparent, var(--soft) 32%, transparent); }
+.book-row h3 { font-size: 18px; }
+.book-row p { line-height: 1.85; margin: 10px 0; color: var(--body); font-size: 14.5px; }
+.book-image { aspect-ratio: .71; }
+
+/* 正文 */
+.reader { padding: clamp(28px,3.2vw,48px); }
+.reader h1 { margin: 22px 0 16px; font-size: clamp(25px,2.1vw,32px); line-height: 1.5; letter-spacing: .01em; font-weight: 720; text-wrap: pretty; }
+.reader-cover { margin-top: 30px; border-radius: 14px; aspect-ratio: 2.45; }
+.prose { font-size: 16px; color: color-mix(in srgb, var(--text) 64%, var(--body)); line-height: 2.04; letter-spacing: .02em; }
+.prose p { margin-top: 1.25em; }
+.prose h2 { display: flex; gap: 12px; align-items: center; margin: 1.6em 0 -.3em; font-size: 1.34em; line-height: 1.6; font-weight: 700; color: var(--text); }
+.reader .post-actions { margin-top: 36px; }
+.reader .like-button { min-width: 72px; justify-content: center; border-radius: 99px; border: 1px solid var(--line); padding-block: 7px; }
+.reader .like-button[aria-pressed=true] { background: #fa7fac12; border-color: #fa7fac40; }
+.reading-links { border-top: 1px solid var(--line); padding-top: 24px; margin-top: 24px; font-size: 14px; }
+.reading-links a { flex: 0 1 46%; }
+.reading-links a:last-child { text-align: right; }
+.reading-links a:last-child span { justify-content: flex-end; }
+.reading-links a:hover { color: var(--accent); }
+.code-block { margin-top: 1.5em; background: #162033; color: #d3e2f5; }
+.code-block > div { background: #23304a; }
+.code-block pre { font-size: 14px; font-family: Consolas, monospace; line-height: 1.7; letter-spacing: 0; tab-size: 2; }
+
+@media (max-width: 1320px) {
+  .post-copy { padding: 20px; }
+  .post-copy h3 { font-size: 18px; }
+  .post-actions { gap: 14px; }
+  .post-cover { width: 34%; }
+  .filters button { font-size: 13px; padding-inline: 10px; }
+  .current-books { gap: 10px; }
+  .current-books a { font-size: 12px; }
+}
+@media (min-width: 941px) and (max-width: 1030px), (min-width: 681px) and (max-width: 755px) {
+  .post-cover { width: 32%; }
+  .post-copy { padding: 18px; }
+  .post-copy h3 { font-size: 17px; }
+  .post-actions { font-size: 12px; gap: 9px; }
+  .tags { column-gap: 10px; }
+  .excerpt { font-size: 14px; }
+  .post-card { min-height: 204px; }
+}
+@media (max-width: 680px) {
+  .filters { width: 100%; gap: 0; justify-content: space-between; }
+  .filters button { font-size: clamp(12px, 3.35vw, 14px); padding: 7px 1.8vw; min-width: 0; }
+  .filters button:first-child { padding-inline: 3.4vw; }
+  .filters button:last-child:not([aria-pressed=true]) { margin-right: -1vw; }
+  .post-card { flex-direction: column; }
+  .post-cover { width: 100%; aspect-ratio: 2.24; }
+  .post-cover img[data-post="1"] { object-position: 50% 53%; }
+  .post-cover img[data-post="2"] { object-position: 50% 61%; }
+  .post-copy { padding: 17px 18px; }
+  .post-copy h3 { font-size: clamp(17px, 4.65vw, 20px); margin-block: 9px 6px; }
+  .post-info { font-size: 12px; gap: 12px; }
+  .excerpt { font-size: 14px; margin-bottom: 12px; }
+  .post-actions { font-size: 12px; gap: 12px; }
+  .tags { column-gap: 10px; }
+  .tags > span { white-space: nowrap; }
+  .hash { margin-right: 2px; }
+  .read-more { gap: 4px; }
+  .badge { padding: 3px 8px; }
+  .archive .filters { flex-wrap: wrap; justify-content: flex-start; gap: 4px; }
+  .archive .filters button { padding: 7px 5px; font-size: 12px; }
+  .archive .filters button:first-child { padding-inline: 9px; }
+  .month { margin-top: 21px; }
+  .archive-link { gap: 10px; font-size: 14px; }
+  .archive-link .badge { display: none; }
+  .book-image { width: clamp(72px, 20vw, 100px); }
+  .book-row { gap: 14px; padding-block: 20px; }
+  .book-row h3 { font-size: 16px; }
+  .book-row p { font-size: 14px; line-height: 1.75; }
+  .book-row .badge { font-size: 11px; padding: 2px 6px; }
+  .current-books { gap: 15px; }
+  .current-books a { font-size: 13px; }
+  .reader { padding: 21px 18px; }
+  .reader h1 { font-size: 23px; margin-block: 17px 14px; }
+  .reader-cover { margin-top: 22px; aspect-ratio: 1.92; }
+  .prose { font-size: 15.5px; line-height: 1.95; }
+  .prose h2 { font-size: 19px; }
+  .reading-links { font-size: 13px; }
+  .code-block pre { font-size: 12.5px; }
+}
+@media (max-width: 385px) {
+  .filters button { padding-inline: 4px; }
+  .post-copy { padding: 15px; }
+  .read-more { font-size: 0; gap: 0; }
+  .post-actions { gap: 10px; }
+  .tags { column-gap: 9px; }
+  .archive .filters { justify-content: flex-start; gap: 3px; }
+  .book-row { gap: 12px; }
+  .book-row .flex.items-start { flex-direction: column; gap: 6px; }
+}
