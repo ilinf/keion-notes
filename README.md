@@ -45,6 +45,18 @@ npm.cmd run dev -- --open
 
 **替换图片示例：** 保留文件名和格式即可。以雪乃为例，横幅人物、头像、背景分别是 `yukino.webp`、`avatar-yukino.webp`、`scene-yukino.webp`，两侧是 `left-yukino.webp` 和 `right-yukino.webp`，手账贴纸是 `note-yukino.webp`，光标是 `yukino-normal.png` 和 `yukino-link.png`。图片、字体和图标出处见 [素材清单](./CREDITS.md)。
 
+## 部署到 GitHub Pages
+
+本站已通过 GitHub Actions 自动构建并发布到 GitHub Pages，访问地址：<https://ilinf.github.io/keion-notes/>。
+
+每次向 `main` 分支推送代码，`.github/workflows/deploy.yml` 会自动执行 `npm ci`、`npm run build`，并把 `dist/` 作为 Pages 制品发布；也可以在仓库的 **Actions** 页面手动触发 `workflow_dispatch`。
+
+部署相关说明：
+
+- `vite.config.js` 中的 `base: './'` 让构建产物使用相对路径，因此可以部署在 `/<仓库名>/` 子路径下；如果改绑自定义域名或根路径，可改成 `base: '/'`。
+- 页面导航使用 `location.hash` 的 Hash 路由，因此刷新任意页面都不会 404，无需额外配置 404 回退。
+- Tailwind CSS 通过 `@tailwindcss/vite` 插件在 `vite build` 中一并编译，不需要单独的 Tailwind 构建步骤，也没有单独的 `tailwind.config.js`。
+
 ## 导出离线网页
 
 安装依赖后，在项目文件夹中打开命令窗口，依次运行：
