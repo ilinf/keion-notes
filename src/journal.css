@@ -30,6 +30,12 @@
 .hash { color: color-mix(in srgb, var(--muted) 78%, transparent); margin-right: 4px; }
 .like-button { font-variant-numeric: tabular-nums; min-height: 28px; padding: 2px 3px; margin-block: -2px; }
 .like-button:hover, .like-button[aria-pressed=true] { color: #eb597f; }
+.like-button .like-heart { transition: transform .2s ease; }
+.like-button[aria-pressed=true] .like-heart { transform: scale(1.1); }
+.like-button.like-bump .like-heart { animation: like-heart-pop .36s ease; }
+.like-button.like-bump .like-count { animation: like-count-pop .36s ease; }
+@keyframes like-heart-pop { 0% { transform: scale(1); } 45% { transform: scale(1.35) rotate(-8deg); } 100% { transform: scale(1.1); } }
+@keyframes like-count-pop { 0% { transform: translateY(0); opacity: 1; } 45% { transform: translateY(-3px); opacity: .65; } 100% { transform: translateY(0); opacity: 1; } }
 .read-more { color: var(--accent); font-weight: 545; white-space: nowrap; }
 .read-more svg { transition: transform .2s; }
 .post-card:has(h3 a:hover) .read-more svg { transform: translateX(3px); }
@@ -82,6 +88,7 @@
 .code-block { margin-top: 1.5em; background: #162033; color: #d3e2f5; }
 .code-block > div { background: #23304a; }
 .code-block pre { font-size: 14px; font-family: Consolas, monospace; line-height: 1.7; letter-spacing: 0; tab-size: 2; }
+.comments { margin-top: 36px; padding-top: 24px; border-top: 1px solid var(--line); min-height: 110px; }
 
 @media (max-width: 1320px) {
   .post-copy { padding: 20px; }

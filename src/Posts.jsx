@@ -1,10 +1,12 @@
 import { useState } from 'react'
-import { ArrowLeft, ArrowRight, BookOpen, CalendarDays, Check, ChevronRight, Clock3, Copy, Heart, PenLine } from 'lucide-react'
+import { ArrowLeft, ArrowRight, BookOpen, CalendarDays, Check, ChevronRight, Clock3, Copy, PenLine } from 'lucide-react'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import { POSTS } from './data/posts'
 import { CATEGORIES } from './useBlog'
 import { image } from './images'
+import LikeButton from './components/LikeButton'
+import GiscusComments from './components/GiscusComments'
 
 function PostInfo({ post }) {
   return (
@@ -16,15 +18,12 @@ function PostInfo({ post }) {
   )
 }
 
-function PostActions({ post, likes, toggleLike, reading }) {
-  const liked = likes.includes(post.id)
+function PostActions({ post, reading }) {
   return <div className="post-actions flex items-center">
     <div className="tags flex items-center flex-wrap mr-auto">
       {post.tags.map((tag) => <span key={tag}><span className="hash">#</span>{tag}</span>)}
     </div>
-    <button className="like-button inline-flex items-center gap-1.5 relative" aria-label={`${liked ? '取消喜欢' : '喜欢'}：${post.title}`} aria-pressed={liked} onClick={() => toggleLike(post.id)}>
-      <Heart size={16} fill={liked ? 'currentColor' : 'none'}/>{post.likes + Number(liked)}
-    </button>
+    <LikeButton postId={post.id} initialCount={post.likes} postTitle={post.title} />
     {!reading && <span className="read-more inline-flex items-center gap-1.5" aria-hidden="true">阅读全文<ArrowRight size={15}/></span>}
   </div>
 }
@@ -37,7 +36,7 @@ export function Filters({ categories, category, onChange, label }) {
   </div>
 }
 
-export function PostList({ category, setCategory, ...actions }) {
+export function PostList({ category, setCategory }) {
   const selected = POSTS.filter((post) => category === '全部' || post.category === category)
   return <section aria-label="最新随笔">
     <div className="section-bar flex items-center justify-between">
@@ -54,7 +53,7 @@ export function PostList({ category, setCategory, ...actions }) {
             <PostInfo post={post} />
             <h3><a href={`#/post/${post.id}`}>{post.title}</a></h3>
             <p className="excerpt line-clamp-2">{post.excerpt}</p>
-            <PostActions post={post} {...actions}/>
+            <PostActions post={post} />
           </div>
         </article>
       ))}
@@ -126,7 +125,7 @@ function MarkdownBody({ source }) {
   </div>
 }
 
-export function Reader({ post, ...actions }) {
+export function Reader({ post, dark }) {
   const index = POSTS.indexOf(post)
   return <article className="panel reader padded">
     <a className="text-action" href="#/home"><ArrowLeft size={16}/>返回首页</a>
@@ -134,7 +133,8 @@ export function Reader({ post, ...actions }) {
     <PostInfo post={post} />
     <img className="reader-cover w-full object-cover" src={image(post.cover)} alt=""/>
     <MarkdownBody source={post.body} />
-    <PostActions post={post} {...actions} reading />
+    <PostActions post={post} reading />
+    <GiscusComments term={`post:${post.id}`} theme={dark ? 'dark' : 'light'} />
     <nav className="reading-links flex justify-between gap-6" aria-label="相邻文章">
       {[index - 1, index + 1].map((position, i) => {
         const other = POSTS[position]

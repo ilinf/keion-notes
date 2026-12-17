@@ -23,7 +23,7 @@ npm.cmd run dev -- --open
 - 在「角色主题」点头像选人，或点「换一位」随机选择。页头的四个胶囊按钮与页头、浏览器标签页的羽叶图标共用当前角色的配色。两侧立绘、Q 版光标和「关于我」中的贴纸与批注也会一起切换。窗口较窄时会隐藏两侧立绘。
 - 戳一戳「关于我」中的 Q 版贴纸，或让贴纸按钮获得焦点后按回车或空格，就能切换专属台词。切换角色时会显示新角色的开场白。
 - 默认在首页、文章归档、我的书架和关于我之间切换时自动换角色。打开文章或返回列表会保留当前角色。关闭「切换页面时自动换角色」即可锁定，锁定后仍可手动选择。
-- 点爱心点赞，再点取消。点赞、角色、锁定状态和深浅色偏好保存在当前浏览器中，离线版与本地预览版不互通。`likes` 是每篇文章的初始点赞数，不会汇总其他访客的操作。
+- 点爱心点赞，再点取消。配置 Supabase 后，点赞数是全站共享的（见下文「评论与共享点赞」）；本机会记住你是否已赞，防止重复点。未配置 Supabase 时，退回到只保存在当前浏览器里的旧行为（`likes` 作为初始点赞数）。角色、锁定状态和深浅色偏好仍保存在当前浏览器中。
 
 ## 改成自己的博客
 
@@ -56,6 +56,33 @@ npm.cmd run dev -- --open
 - `vite.config.js` 中的 `base: './'` 让构建产物使用相对路径，因此可以部署在 `/<仓库名>/` 子路径下；如果改绑自定义域名或根路径，可改成 `base: '/'`。
 - 页面导航使用 `location.hash` 的 Hash 路由，因此刷新任意页面都不会 404，无需额外配置 404 回退。
 - Tailwind CSS 通过 `@tailwindcss/vite` 插件在 `vite build` 中一并编译，不需要单独的 Tailwind 构建步骤，也没有单独的 `tailwind.config.js`。
+
+## 评论与共享点赞
+
+这两项是外部服务，站点在没配置时会自动降级，不会出现空白页或报错。
+
+### 评论：Giscus（GitHub Discussions）
+
+代码在 `src/components/GiscusComments.jsx`，仓库、分类和 ID 已经填好（`ilinf/keion-notes` / `Announcements`），Discussions 也已在仓库中开启。还差一步：
+
+1. 打开 <https://github.com/apps/giscus/installations/new>，安装 **Giscus** GitHub App，只勾选仓库 `ilinf/keion-notes`。
+2. 部署完成后打开任意文章，滑到文章底部即可看到评论区。读者用 GitHub 账号评论，评论会出现在仓库的 **Discussions → Announcements** 中，每篇文章对应一个以 `post:<编号>` 命名的讨论。
+3. 评论区会跟随博客的浅色/深色模式切换（通过 Giscus `postMessage` 换肤），不刷新页面。
+
+### 共享点赞：Supabase
+
+代码按 `src/lib/supabase.js`（客户端）、`src/services/likesService.js`（数据读写）、`src/hooks/usePostLikes.js`（乐观更新与失败回滚）、`src/components/LikeButton.jsx`（按钮 UI）分层。点赞通过 Postgres RPC 原子加减，避免并发覆盖。
+
+1. 打开 <https://supabase.com> 注册并新建一个免费项目。
+2. 进入 **SQL Editor**，把 [`supabase/schema.sql`](./supabase/schema.sql) 的内容完整执行一次（建表、只读 RLS、`increment_post_like` 原子函数，并把现有 6 篇文章的初始点赞数写入表）。
+3. 在 **Project Settings → API** 找到 **Project URL** 和 **anon public key**。
+4. 在 GitHub 仓库 **Settings → Secrets and variables → Actions** 添加两个 Repository secrets（或 Variables）：
+   - `VITE_SUPABASE_URL`
+   - `VITE_SUPABASE_ANON_KEY`
+5. 到仓库 **Actions** 页面手动触发一次 **Deploy to GitHub Pages**（或推一次代码）重新构建。环境变量是在构建时注入的，改完必须重新部署才生效。
+6. 本地预览时，把 `.env.example` 复制为 `.env.local` 并填入同样的两个值；不填则使用本地点赞模式。
+
+> anon public key 本来就是给浏览器端使用的公开密钥，配合 RLS（只允许读取、写入只能走受控 RPC）可以安全地暴露。千万不要把 `service_role` key 放进前端。新文章第一次被点赞时会自动在 `post_likes` 中新建一行。
 
 ## 用网页后台写文章（Pages CMS）
 

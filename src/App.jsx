@@ -8,7 +8,7 @@ import { Bookshelf, ReadingNow } from './Library'
 import { SITE_NAME, useBlog } from './useBlog'
 
 export default function App() {
-  const { route, characters, dark, setDark, likes, toggleLike } = useBlog()
+  const { route, characters, dark, setDark } = useBlog()
   const [category, setCategory] = useState('全部')
   const { page, post } = route
   return (
@@ -20,8 +20,8 @@ export default function App() {
         {page !== 'post' && <Banner {...characters} />}
         <div className="columns-layout grid items-start">
           <div className="min-w-0">
-            {page === 'home' && <PostList {...{ category, setCategory, likes, toggleLike }} />}
-            {page === 'post' && <Reader key={post.id} {...{ post, likes, toggleLike }} />}
+            {page === 'home' && <PostList {...{ category, setCategory }} />}
+            {page === 'post' && <Reader key={post.id} post={post} dark={dark} />}
             {page === 'archive' && <Archive />}
             {page === 'shelf' && <Bookshelf key={route.bookId} selected={route.bookId} />}
             {page === 'about' && <About theme={characters.theme} />}

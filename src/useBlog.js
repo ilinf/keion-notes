@@ -37,10 +37,8 @@ export function useBlog() {
   const [themeId, setTheme] = usePreference('theme', THEMES[0].id)
   const [locked, setLocked] = usePreference('locked', false)
   const [dark, setDark] = usePreference('dark', false)
-  const [likes, setLikes] = usePreference('likes', [])
   const theme = THEMES.find((entry) => entry.id === themeId) ?? THEMES[0]
   const shuffle = () => setTheme(nextCharacter(theme.id))
-  const toggleLike = (id) => setLikes((prev) => prev.includes(id) ? prev.filter((i) => i !== id) : [...prev, id])
 
   useEffect(() => {
     const onNavigate = () => {
@@ -70,5 +68,5 @@ export function useBlog() {
     document.querySelector('meta[name="theme-color"]').content = dark ? '#141d2b' : theme.base
   }, [dark, theme])
 
-  return { route, dark, setDark, likes, toggleLike, characters: { theme, setTheme, locked, setLocked, shuffle } }
+  return { route, dark, setDark, characters: { theme, setTheme, locked, setLocked, shuffle } }
 }
