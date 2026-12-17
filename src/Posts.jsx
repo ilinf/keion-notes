@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import { ArrowLeft, ArrowRight, BookOpen, CalendarDays, Check, ChevronRight, Clock3, Copy, Heart, PenLine } from 'lucide-react'
+import ReactMarkdown from 'react-markdown'
+import remarkGfm from 'remark-gfm'
 import { POSTS } from './data/posts'
 import { CATEGORIES } from './useBlog'
 import { image } from './images'
@@ -46,7 +48,7 @@ export function PostList({ category, setCategory, ...actions }) {
       {selected.map((post, index) => (
         <article className="panel post-card relative flex" key={post.id}>
           <div className="post-cover overflow-hidden relative shrink-0">
-            <img className="absolute inset-0 w-full h-full object-cover" src={image(`post-${post.id}`)} data-post={post.id} alt="" loading={index < 2 ? 'eager' : 'lazy'} />
+            <img className="absolute inset-0 w-full h-full object-cover" src={image(post.cover)} data-post={post.id} alt="" loading={index < 2 ? 'eager' : 'lazy'} />
           </div>
           <div className="post-copy flex flex-col min-w-0 flex-1">
             <PostInfo post={post} />
@@ -85,23 +87,42 @@ export function Archive() {
   </section>
 }
 
-function Code({ text }) {
+function CodeBlock({ lang, code }) {
   const [status, setStatus] = useState('复制')
-  const [lang, ...lines] = text.split('\n')
-  const snippet = lines.slice(0,-1).join('\n')
   async function copy() {
     try {
-      await navigator.clipboard.writeText(snippet)
+      await navigator.clipboard.writeText(code)
       setStatus('已复制')
     } catch { setStatus('请手动选择复制') }
     window.setTimeout(() => setStatus('复制'), 2200)
   }
   return <div className="code-block rounded-xl overflow-hidden">
     <div className="flex items-center justify-between px-5 py-3 text-xs">
-      <span>{lang.slice(3).toUpperCase()}</span>
+      <span>{(lang || 'code').toUpperCase()}</span>
       <button onClick={copy} className="flex items-center gap-1.5">{status === '已复制' ? <Check size={14}/> : <Copy size={14}/>}{status}</button>
     </div>
-    <pre className="overflow-x-auto p-5"><code>{snippet}</code></pre>
+    <pre className="overflow-x-auto p-5"><code>{code}</code></pre>
+  </div>
+}
+
+function MarkdownBody({ source }) {
+  return <div className="prose">
+    <ReactMarkdown
+      remarkPlugins={[remarkGfm]}
+      components={{
+        pre({ children }) {
+          const child = Array.isArray(children) ? children[0] : children
+          if (child?.props) {
+            const lang = /language-([^\s]+)/.exec(child.props.className || '')?.[1] || ''
+            const code = String(child.props.children ?? '').replace(/\n$/, '')
+            return <CodeBlock lang={lang} code={code} />
+          }
+          return <pre>{children}</pre>
+        },
+      }}
+    >
+      {source}
+    </ReactMarkdown>
   </div>
 }
 
@@ -111,14 +132,8 @@ export function Reader({ post, ...actions }) {
     <a className="text-action" href="#/home"><ArrowLeft size={16}/>返回首页</a>
     <h1>{post.title}</h1>
     <PostInfo post={post} />
-    <img className="reader-cover w-full object-cover" src={image(`post-${post.id}`)} alt=""/>
-    <div className="prose">
-      {post.body.map((paragraph, i) => {
-        if (paragraph.startsWith('## ')) return <h2 key={i}>{paragraph.slice(3)}</h2>
-        if (paragraph.startsWith('```')) return <Code key={i} text={paragraph}/>
-        return <p key={i}>{paragraph}</p>
-      })}
-    </div>
+    <img className="reader-cover w-full object-cover" src={image(post.cover)} alt=""/>
+    <MarkdownBody source={post.body} />
     <PostActions post={post} {...actions} reading />
     <nav className="reading-links flex justify-between gap-6" aria-label="相邻文章">
       {[index - 1, index + 1].map((position, i) => {

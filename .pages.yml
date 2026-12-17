@@ -1,0 +1,57 @@
+media:
+  input: public/images
+  output: /images
+
+content:
+  - name: posts
+    label: 文章
+    type: collection
+    path: content/posts
+    fields:
+      - name: id
+        label: 编号
+        type: number
+        description: 可选。文章链接编号（例如 `7`），留空会按文件名生成；**不要与已有文章重复**。
+      - name: title
+        label: 标题
+        type: string
+        required: true
+      - name: excerpt
+        label: 摘要
+        type: text
+        required: true
+        description: 显示在首页文章卡片上，建议 40–80 字。
+      - name: date
+        label: 发布日期
+        type: date
+        required: true
+      - name: category
+        label: 分类
+        type: select
+        required: true
+        options:
+          values:
+            - 动漫随笔
+            - 前端折腾
+            - 读书笔记
+            - 日常碎片
+      - name: tags
+        label: 标签
+        type: string
+        list: true
+      - name: cover
+        label: 封面图
+        type: image
+        description: 建议使用 16:9 或更宽的横图，上传后自动保存到 `public/images`。
+      - name: readTime
+        label: 阅读时长
+        type: string
+        description: 可选，例如 `3 min`；留空会按正文长度自动估算。
+      - name: likes
+        label: 初始点赞数
+        type: number
+        description: 可选，留空默认 0。
+      - name: body
+        label: 正文
+        type: rich-text
+        required: true

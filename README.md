@@ -31,7 +31,7 @@ npm.cmd run dev -- --open
 
 | 想修改 | 编辑位置 |
 | --- | --- |
-| 文章、分类、标签和正文 | `src/data/posts.js` |
+| 文章、分类、标签和正文 | `content/posts/*.md`（推荐用 Pages CMS 网页后台编辑，见下文「用网页后台写文章」） |
 | 书架、阅读状态和简评 | `src/data/shelf.js` |
 | 角色、问候语、手账批注和配色 | `src/data/themes.js`（`aboutQuotes` 中第一句为开场白，后续台词按点击顺序循环，请为每个角色分别填写） |
 | 站名、页面标题和描述 | `src/useBlog.js` 中的 `SITE_NAME`，以及 `index.html` |
@@ -41,7 +41,7 @@ npm.cmd run dev -- --open
 | Q 版光标 | `src/cursors/` 中的 8 张 PNG；`src/cursors.css` 设置普通和可点击状态 |
 | 页面样式和文章排版 | `src/styles.css`、`src/journal.css` |
 
-**新增文章示例：** 复制 `src/data/posts.js` 中的一整条文章记录，放到 `POSTS` 数组最前面，给它一个没用过的数字 `id`（例如 `7`）。日期按 `2026-12-17` 的格式填写。`body` 中每个字符串是一段，以 `## ` 开头表示小标题。把封面命名为 `post-7.webp`，放入 `public/images/`。分类、归档和搜索会随文章自动更新。
+**新增文章示例（不用后台时）：** 在 `content/posts/` 新建一个 `.md` 文件：顶部用 `---` 包住 frontmatter（`title`、`excerpt`、`date`、`category`、`tags`、`cover` 等），空一行后写正文。正文使用 Markdown：段落之间空一行，`## 小标题` 表示小标题，用三个反引号包住代码块（可在开头写上语言，如 `jsx`）。可参考已有的 `content/posts/1.md`。封面图放入 `public/images/`，并在 `cover` 中填写 `/images/文件名.webp`。分类、归档和搜索会随文章自动更新。
 
 **替换图片示例：** 保留文件名和格式即可。以雪乃为例，横幅人物、头像、背景分别是 `yukino.webp`、`avatar-yukino.webp`、`scene-yukino.webp`，两侧是 `left-yukino.webp` 和 `right-yukino.webp`，手账贴纸是 `note-yukino.webp`，光标是 `yukino-normal.png` 和 `yukino-link.png`。图片、字体和图标出处见 [素材清单](./CREDITS.md)。
 
@@ -56,6 +56,21 @@ npm.cmd run dev -- --open
 - `vite.config.js` 中的 `base: './'` 让构建产物使用相对路径，因此可以部署在 `/<仓库名>/` 子路径下；如果改绑自定义域名或根路径，可改成 `base: '/'`。
 - 页面导航使用 `location.hash` 的 Hash 路由，因此刷新任意页面都不会 404，无需额外配置 404 回退。
 - Tailwind CSS 通过 `@tailwindcss/vite` 插件在 `vite build` 中一并编译，不需要单独的 Tailwind 构建步骤，也没有单独的 `tailwind.config.js`。
+
+## 用网页后台写文章（Pages CMS）
+
+文章现在是 `content/posts/` 下的 Markdown 文件，仓库根目录的 `.pages.yml` 告诉 Pages CMS 如何编辑它们。不需要在本地安装任何东西，打开 <https://app.pagescms.org> 就能写文章：
+
+1. 用 GitHub 账号登录 `app.pagescms.org`。
+2. 按页面提示安装 Pages CMS 的 GitHub App，并选择仓库 `ilinf/keion-notes`（只授权这一个仓库即可）。
+3. 进入仓库后打开「文章」，可以编辑已有文章，或点击新建：
+   - **标题、摘要、发布日期、分类、标签** 直接填写；分类为固定四项，标签可随时增减。
+   - **封面图**：上传后自动保存到 `public/images/`，并写入文章。
+   - **正文**：使用富文本 / Markdown 编辑器，支持小标题（`##`）、加粗、列表、链接和代码块。
+   - **编号**：可留空（会按文件名生成链接）；想保留短链接时，填一个未使用的数字（例如 `7`）。
+4. 点击 **Save** 保存后，Pages CMS 会自动把修改提交到 `main` 分支，GitHub Actions 随即重新构建并发布，约 1 分钟后访问 <https://ilinf.github.io/keion-notes/> 即可看到新文章。
+
+> 首次使用 Pages CMS 时，GitHub 会要求你授权 Pages CMS 的 GitHub App（权限仅限你选择的本仓库）。这是 GitHub 侧的账号授权，只能由你本人完成。
 
 ## 导出离线网页
 
