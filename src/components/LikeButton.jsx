@@ -1,20 +1,27 @@
 import { useEffect, useRef, useState } from 'react'
 import { Heart } from 'lucide-react'
 import { usePostLikes } from '../hooks/usePostLikes'
+import { image } from '../images'
 
-export default function LikeButton({ postId, initialCount = 0, postTitle = '', className = '' }) {
+export default function LikeButton({ postId, themeId, initialCount = 0, postTitle = '', className = '' }) {
   const { count, liked, loading, submitting, failed, toggleLike } = usePostLikes(postId, initialCount)
   const [bump, setBump] = useState(false)
+  const [chibiTheme, setChibiTheme] = useState(null)
   const timerRef = useRef(null)
 
-  useEffect(() => () => window.clearTimeout(timerRef.current), [])
+  useEffect(() => {
+    setChibiTheme(null)
+    return () => window.clearTimeout(timerRef.current)
+  }, [themeId])
 
   function handleClick() {
     if (loading || submitting) return
     toggleLike()
     setBump(true)
+    // 仅本次主动点赞展示贴纸，恢复历史点赞或取消失败时不触发。
     window.clearTimeout(timerRef.current)
-    timerRef.current = window.setTimeout(() => setBump(false), 380)
+    setChibiTheme(liked ? null : themeId)
+    if (!liked) timerRef.current = window.setTimeout(() => setChibiTheme(null), 1100)
   }
 
   return <button
@@ -27,7 +34,11 @@ export default function LikeButton({ postId, initialCount = 0, postTitle = '', c
     disabled={loading || submitting}
     onClick={handleClick}
   >
-    <Heart size={16} fill={liked ? 'currentColor' : 'none'} className="like-heart" />
+    <span className="relative inline-flex shrink-0" aria-hidden="true">
+      <Heart size={16} fill={liked ? 'currentColor' : 'none'} className="like-heart" onAnimationEnd={() => setBump(false)} />
+      <img key={themeId} className="like-chibi" src={image(`like-${themeId}`)}
+        alt="" draggable="false" hidden={!liked || chibiTheme !== themeId} />
+    </span>
     <span className="like-count tabular-nums">{loading ? '…' : count}</span>
   </button>
 }

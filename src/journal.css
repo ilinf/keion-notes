@@ -30,6 +30,11 @@
 .hash { color: color-mix(in srgb, var(--muted) 78%, transparent); margin-right: 4px; }
 .like-button { font-variant-numeric: tabular-nums; min-height: 28px; padding: 2px 3px; margin-block: -2px; }
 .like-button:hover, .like-button[aria-pressed=true] { color: #eb597f; }
+/* 与手形光标使用相同的 48px 画布；对齐爱心，不随计数位数偏移。 */
+.like-chibi {
+  position: absolute; z-index: 1; bottom: calc(100% + 3px); left: 50%; transform: translateX(-50%);
+  width: 48px; height: 48px; max-width: none; pointer-events: none; user-select: none;
+}
 .like-button .like-heart { transition: transform .2s ease; }
 .like-button[aria-pressed=true] .like-heart { transform: scale(1.1); }
 .like-button.like-bump .like-heart { animation: like-heart-pop .36s ease; }

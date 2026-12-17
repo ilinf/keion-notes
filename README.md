@@ -23,7 +23,7 @@ npm.cmd run dev -- --open
 - 在「角色主题」点头像选人，或点「换一位」随机选择。页头的四个胶囊按钮与页头、浏览器标签页的羽叶图标共用当前角色的配色。两侧立绘、Q 版光标和「关于我」中的贴纸与批注也会一起切换。窗口较窄时会隐藏两侧立绘。
 - 戳一戳「关于我」中的 Q 版贴纸，或让贴纸按钮获得焦点后按回车或空格，就能切换专属台词。切换角色时会显示新角色的开场白。
 - 默认在首页、文章归档、我的书架和关于我之间切换时自动换角色。打开文章或返回列表会保留当前角色。关闭「切换页面时自动换角色」即可锁定，锁定后仍可手动选择。
-- 点爱心点赞，再点取消。配置 Supabase 后，点赞数是全站共享的（见下文「评论与共享点赞」）；本机会记住你是否已赞，防止重复点。未配置 Supabase 时，退回到只保存在当前浏览器里的旧行为（`likes` 作为初始点赞数）。角色、锁定状态和深浅色偏好仍保存在当前浏览器中。
+- 在首页或文章页点爱心，当前角色会捧着爱心在按钮上方出现约 1.1 秒。再点取消点赞。配置 Supabase 后，点赞数是全站共享的（见下文「评论与共享点赞」）；本机会记住你是否已赞，防止重复点。未配置 Supabase 时，退回到只保存在当前浏览器里的旧行为（`likes` 作为初始点赞数）。角色、锁定状态和深浅色偏好仍保存在当前浏览器中。
 
 ## 改成自己的博客
 
@@ -39,11 +39,12 @@ npm.cmd run dev -- --open
 | 页头和浏览器标签页的动态羽叶 | `src/feather.js` 绘制图标，`src/Header.jsx` 更新显示 |
 | 横幅和两侧立绘 | `public/images/` 中的图片，`src/Characters.jsx` 和 `src/banner.css` 中的布局 |
 | Q 版光标 | `src/cursors/` 中的 8 张 PNG；`src/cursors.css` 设置普通和可点击状态 |
+| 点赞和「关于我」的 Q 版贴纸 | `public/images/like-角色ID.webp`（捧心款）和 `public/images/note-角色ID.webp`（互动款） |
 | 页面样式和文章排版 | `src/styles.css`、`src/journal.css` |
 
 **新增文章示例（不用后台时）：** 在 `content/posts/` 新建一个 `.md` 文件：顶部用 `---` 包住 frontmatter（`title`、`excerpt`、`date`、`category`、`tags`、`cover` 等），空一行后写正文。正文使用 Markdown：段落之间空一行，`## 小标题` 表示小标题，用三个反引号包住代码块（可在开头写上语言，如 `jsx`）。可参考已有的 `content/posts/1.md`。封面图放入 `public/images/`，并在 `cover` 中填写 `/images/文件名.webp`。分类、归档和搜索会随文章自动更新。
 
-**替换图片示例：** 保留文件名和格式即可。以雪乃为例，横幅人物、头像、背景分别是 `yukino.webp`、`avatar-yukino.webp`、`scene-yukino.webp`，两侧是 `left-yukino.webp` 和 `right-yukino.webp`，手账贴纸是 `note-yukino.webp`，光标是 `yukino-normal.png` 和 `yukino-link.png`。图片、字体和图标出处见 [素材清单](./CREDITS.md)。
+**替换图片示例：** 保留文件名和格式即可。以雪乃为例，横幅人物、头像、背景分别是 `yukino.webp`、`avatar-yukino.webp`、`scene-yukino.webp`，两侧是 `left-yukino.webp` 和 `right-yukino.webp`，点赞贴纸是 `like-yukino.webp`，手账贴纸是 `note-yukino.webp`，光标是 `yukino-normal.png` 和 `yukino-link.png`。图片、字体和图标出处见 [素材清单](./CREDITS.md)。
 
 ## 部署到 GitHub Pages
 

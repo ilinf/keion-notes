@@ -29,12 +29,19 @@
 
 来源页面：[《春物》游戏首页](https://oregairu.mages.co.jp/2nd/)及角色页（[雪乃](https://oregairu.mages.co.jp/2nd/character/yukinoshitayukino/)、[结衣](https://oregairu.mages.co.jp/2nd/character/yuigahamayui/)、[伊吕波](https://oregairu.mages.co.jp/2nd/character/isshikiiroha/)）；《邻家的天使同学》[动画官网](https://otonarino-tenshisama.jp/)和[游戏官网](https://tenshisama.mages.co.jp/)。游戏图片另署 ©MAGES.
 
-## Q 版光标、手账贴纸与动态羽叶
+## Q 版光标、点赞贴纸、手账贴纸与动态羽叶
 
-`src/cursors/` 中每个角色各有两张 PNG：`角色ID-normal.png` 用于普通区域，`角色ID-link.png` 用于链接和按钮。共 8 张，由角色图裁剪、缩放后搭配箭头或手形指针制作。光标样式与点击位置见 `src/cursors.css`。另用同一组原图制作了「关于我」的四张透明贴纸 `public/images/note-角色ID.webp`，加上白边和投影，不含指针。
+`src/cursors/` 中每个角色各有两张 PNG：`角色ID-normal.png` 用于普通区域，`角色ID-link.png` 用于链接和按钮。共 8 张，由角色图裁剪、缩放后搭配箭头或手形指针制作。光标样式与点击位置见 `src/cursors.css`。
 
 - 雪乃（`yukino`）、结衣（`yui`）、伊吕波（`iroha`）：[TBS 动画官网 · 周边商品页](https://www.tbs.co.jp/anime/oregairu/goods/goods66.html)的[商品图](https://www.tbs.co.jp/anime/oregairu/goods/img/goods_66.jpg)。
 - 真昼（`mahiru`）：[MAGES. 游戏官网](https://tenshisama.mages.co.jp/)的[迷你角色图](https://tenshisama.mages.co.jp/common/img/character_mini2.png?20260721)。
+
+首页和文章页的 `public/images/like-角色ID.webp` 为单独绘制的捧心款。使用 3 倍分辨率的透明图，在 48 × 48 像素的画布上按各自手形光标里的人物宽高显示，不含指针。
+
+「关于我」的 `public/images/note-角色ID.webp` 为互动贴纸，另加白边与投影：
+
+- 雪乃、结衣、伊吕波：从 [TBS 动画官网 · 校服款周边](https://www.tbs.co.jp/anime/oregairu/goods/goods28.html)的[商品图](https://www.tbs.co.jp/anime/oregairu/goods/img/goods_28.jpg)裁出人物，去除挂环和底座。
+- 真昼：以上述 MAGES. 迷你角色图为基础，调整表情与姿势，另绘发饰、校服和茶杯。
 
 页头与浏览器标签页共用项目内绘制的羽叶 SVG。`src/feather.js` 用当前角色的 `primary` 和 `ink` 配色生成图标，`src/Header.jsx` 同步更新两处显示。
 

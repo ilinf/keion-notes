@@ -20,8 +20,8 @@ export default function App() {
         {page !== 'post' && <Banner {...characters} />}
         <div className="columns-layout grid items-start">
           <div className="min-w-0">
-            {page === 'home' && <PostList {...{ category, setCategory }} />}
-            {page === 'post' && <Reader key={post.id} post={post} dark={dark} />}
+            {page === 'home' && <PostList {...{ category, setCategory }} themeId={characters.theme.id} />}
+            {page === 'post' && <Reader key={post.id} post={post} dark={dark} themeId={characters.theme.id} />}
             {page === 'archive' && <Archive />}
             {page === 'shelf' && <Bookshelf key={route.bookId} selected={route.bookId} />}
             {page === 'about' && <About theme={characters.theme} />}

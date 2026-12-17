@@ -18,12 +18,12 @@ function PostInfo({ post }) {
   )
 }
 
-function PostActions({ post, reading }) {
+function PostActions({ post, reading, themeId }) {
   return <div className="post-actions flex items-center">
     <div className="tags flex items-center flex-wrap mr-auto">
       {post.tags.map((tag) => <span key={tag}><span className="hash">#</span>{tag}</span>)}
     </div>
-    <LikeButton postId={post.id} initialCount={post.likes} postTitle={post.title} />
+    <LikeButton postId={post.id} initialCount={post.likes} postTitle={post.title} themeId={themeId} />
     {!reading && <span className="read-more inline-flex items-center gap-1.5" aria-hidden="true">阅读全文<ArrowRight size={15}/></span>}
   </div>
 }
@@ -36,7 +36,7 @@ export function Filters({ categories, category, onChange, label }) {
   </div>
 }
 
-export function PostList({ category, setCategory }) {
+export function PostList({ category, setCategory, themeId }) {
   const selected = POSTS.filter((post) => category === '全部' || post.category === category)
   return <section aria-label="最新随笔">
     <div className="section-bar flex items-center justify-between">
@@ -53,7 +53,7 @@ export function PostList({ category, setCategory }) {
             <PostInfo post={post} />
             <h3><a href={`#/post/${post.id}`}>{post.title}</a></h3>
             <p className="excerpt line-clamp-2">{post.excerpt}</p>
-            <PostActions post={post} />
+            <PostActions post={post} themeId={themeId} />
           </div>
         </article>
       ))}
@@ -125,7 +125,7 @@ function MarkdownBody({ source }) {
   </div>
 }
 
-export function Reader({ post, dark }) {
+export function Reader({ post, dark, themeId }) {
   const index = POSTS.indexOf(post)
   return <article className="panel reader padded">
     <a className="text-action" href="#/home"><ArrowLeft size={16}/>返回首页</a>
@@ -133,7 +133,7 @@ export function Reader({ post, dark }) {
     <PostInfo post={post} />
     <img className="reader-cover w-full object-cover" src={image(post.cover)} alt=""/>
     <MarkdownBody source={post.body} />
-    <PostActions post={post} reading />
+    <PostActions post={post} reading themeId={themeId} />
     <GiscusComments term={`post:${post.id}`} theme={dark ? 'dark' : 'light'} />
     <nav className="reading-links flex justify-between gap-6" aria-label="相邻文章">
       {[index - 1, index + 1].map((position, i) => {
