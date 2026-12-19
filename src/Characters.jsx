@@ -4,6 +4,11 @@ import { image } from './images'
 
 const season = { yukino: Snowflake, mahiru: CloudSun, yui: Flower2, iroha: MoonStar }
 
+export function SeasonLabel({ theme }) {
+  const Icon = season[theme.id] ?? Sparkles
+  return <div className="season flex items-center"><Icon size={20} />{theme.label}<i/></div>
+}
+
 export function SideArt({ theme }) {
   return (
     <div className="side-art" aria-hidden="true">
@@ -17,7 +22,6 @@ export function SideArt({ theme }) {
 }
 
 export function Banner({ theme, shuffle, setTheme }) {
-  const SeasonIcon = season[theme.id] ?? Sparkles
   return (
     <section className="banner relative isolate overflow-hidden" aria-label="今日值日生">
       <div key={theme.id} className="landscape absolute inset-0 pointer-events-none" aria-hidden="true">
@@ -28,7 +32,7 @@ export function Banner({ theme, shuffle, setTheme }) {
         <div className="dust absolute inset-0" />
       </div>
       <div className="welcome relative" aria-live="polite" aria-atomic="true">
-        <div className="season flex items-center"><SeasonIcon size={20} />{theme.label}<i/></div>
+        <SeasonLabel theme={theme} />
         <h1>{theme.greeting}</h1>
         <p>{theme.quote}</p>
         <div className="banner-bottom flex items-center">

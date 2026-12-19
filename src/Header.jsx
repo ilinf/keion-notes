@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { House, BookOpen, Library, UserRound, Search, Moon, Sun, Menu, X, ArrowUpRight, SearchX } from 'lucide-react'
+import { House, BookOpen, Library, UserRound, Search, Moon, Sun, Menu, X, ArrowUpRight, SearchX, Clapperboard } from 'lucide-react'
 import { PAGES, SITE_NAME } from './useBlog'
 import { POSTS } from './data/posts'
 import { image } from './images'
@@ -7,7 +7,7 @@ import { featherIcon } from './feather'
 
 const icons = { home: House, archive: BookOpen, shelf: Library, about: UserRound }
 
-export function Header({ page, dark, setDark, theme }) {
+export function Header({ page, dark, setDark, theme, onShowTitle }) {
   const feather = useMemo(() => featherIcon(theme), [theme])
   useLayoutEffect(() => {
     document.querySelector('link[rel="icon"]').href = feather
@@ -62,6 +62,9 @@ export function Header({ page, dark, setDark, theme }) {
           </button>
           <button className="icon-button" onClick={() => setDark(!dark)} title={dark ? '切换到浅色模式' : '切换到深色模式'} aria-label={dark ? '切换到浅色模式' : '切换到深色模式'}>
             {dark ? <Sun size={21} /> : <Moon size={21} />}
+          </button>
+          <button type="button" className="icon-button" title="返回标题页" aria-label="返回标题页" onClick={() => { setMenu(false); onShowTitle() }}>
+            <Clapperboard size={20} />
           </button>
           <button className="icon-button menu-button" aria-label="导航菜单" aria-controls="navigation" aria-expanded={menu} onClick={() => setMenu(!menu)}>
             {menu ? <X size={22} /> : <Menu size={22} />}

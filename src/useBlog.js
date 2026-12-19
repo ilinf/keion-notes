@@ -6,17 +6,19 @@ export const SITE_NAME = '轻音与随笔录'
 export const PAGES = { home: '首页', archive: '文章归档', shelf: '我的书架', about: '关于我' }
 export const CATEGORIES = [...new Set(POSTS.map((post) => post.category))]
 
-function usePreference(key, initial) {
+function usePreference(key, initial, storage = 'localStorage') {
   const storageKey = `keion:${key}`
   const [value, setValue] = useState(() => {
     try {
-      return JSON.parse(localStorage.getItem(storageKey)) ?? initial
-    } catch { return initial }
+      const saved = JSON.parse(window[storage].getItem(storageKey))
+      if (saved != null) return saved
+    } catch { /* 存储不可用时仍然可以进入博客 */ }
+    return typeof initial === 'function' ? initial() : initial
   })
   useEffect(() => {
-    try { localStorage.setItem(storageKey, JSON.stringify(value)) }
+    try { window[storage].setItem(storageKey, JSON.stringify(value)) }
     catch { /* 隐私浏览模式下仍可使用当前页面的状态 */ }
-  }, [storageKey, value])
+  }, [storage, storageKey, value])
   return [value, setValue]
 }
 
@@ -34,7 +36,8 @@ function nextCharacter(id) {
 
 export function useBlog() {
   const [route, setRoute] = useState(getRoute)
-  const [themeId, setTheme] = usePreference('theme', THEMES[0].id)
+  // 新标签页从整个主题池抽取一次，标题页、正文和刷新都沿用本标签页的选择。
+  const [themeId, setTheme] = usePreference('theme', nextCharacter, 'sessionStorage')
   const [locked, setLocked] = usePreference('locked', false)
   const [dark, setDark] = usePreference('dark', false)
   const theme = THEMES.find((entry) => entry.id === themeId) ?? THEMES[0]

@@ -2,6 +2,7 @@
 export const THEMES = [
   {
     id: 'yukino', name: '雪之下 雪乃', series: '青春校园 · 清冷优等生',
+    openingLine: '雪落下之前，陪我读完这一页吧。',
     aboutQuotes: [
       '如果只改一个颜色，应该用不了三个小时吧？',
       '……有事请直说。这里不是门铃。',
@@ -15,6 +16,7 @@ export const THEMES = [
   },
   {
     id: 'mahiru', name: '椎名 真昼', series: '治愈日常 · 邻家天使',
+    openingLine: '茶刚泡好，今天的故事慢慢说吧。',
     aboutQuotes: [
       '茶又凉了呢。先歇一会儿，我去换杯热的。',
       '呀……你的指尖怎么这么凉？',
@@ -28,6 +30,7 @@ export const THEMES = [
   },
   {
     id: 'yui', name: '由比滨 结衣', series: '青春元气 · 放学后社团',
+    openingLine: '呀哈喽！一起去收集春天的回忆吧！',
     aboutQuotes: [
       '呀哈喽！下次补番叫上我呀，我带零食来！',
       '哇啊！突然戳我干嘛啦～',
@@ -41,6 +44,7 @@ export const THEMES = [
   },
   {
     id: 'iroha', name: '一色 伊吕波', series: '轻快灵动 · 后辈视角',
+    openingLine: '前辈，今天的第一行留给我好不好？',
     aboutQuotes: [
       '前辈～这已经是今晚第三个“再改五分钟”了哦？',
       '诶，前辈是在撒娇吗？我要记下来～',

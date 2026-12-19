@@ -17,13 +17,20 @@ npm.cmd run dev -- --open
 
 首次安装或更新依赖时才需要 `npm.cmd ci`。使用 `npm.cmd` 可以避开 PowerShell 对 `npm.ps1` 的限制，无需修改执行策略。
 
+## 动态标题页
+
+- 在新标签页打开博客时，会从四位角色中随机抽取一位。点左下角头像可换人，立绘、背景、开场白和配色会一起切换。点「点击进入 START」后，值日卡和两侧会展示同一位角色的不同造型，页头羽叶和光标也会与她对应。
+- 标题页刚打开时可按 `Enter`、空格或 `Esc` 进入。右上角可开关八音盒音乐和全屏（需浏览器支持）。音乐默认关闭，进站即停止。系统开启「减少动态效果」时会跳过运镜、视差和进站闪光。
+- 同一标签页进入后，刷新会跳过开屏。想重看时，点页头深浅色按钮旁的场记板「返回标题页」。再次进入仍在原来的页面和阅读位置，不会清除已进入的记录。
+- 进入状态和角色保存在本标签页的 `sessionStorage`（`blog_entered`、`keion:theme`）。另开新标签页会独立抽取，可能抽到同一位。角色自动切换开关和深浅色偏好仍保存在浏览器的 `localStorage`。如果浏览器禁止存储，本次仍可阅读，但刷新后可能需要重新进入。
+
 ## 阅读和切换角色
 
 - 按 `/` 或 `Ctrl+K` 搜索标题、标签和正文。按回车打开第一条结果，按 `Esc` 关闭搜索。
 - 在「角色主题」点头像选人，或点「换一位」随机选择。页头的四个胶囊按钮与页头、浏览器标签页的羽叶图标共用当前角色的配色。两侧立绘、Q 版光标和「关于我」中的贴纸与批注也会一起切换。窗口较窄时会隐藏两侧立绘。
 - 戳一戳「关于我」中的 Q 版贴纸，或让贴纸按钮获得焦点后按回车或空格，就能切换专属台词。切换角色时会显示新角色的开场白。
 - 默认在首页、文章归档、我的书架和关于我之间切换时自动换角色。打开文章或返回列表会保留当前角色。关闭「切换页面时自动换角色」即可锁定，锁定后仍可手动选择。
-- 在首页或文章页点爱心，当前角色会捧着爱心在按钮上方出现约 1.1 秒。再点取消点赞。配置 Supabase 后，点赞数是全站共享的（见下文「评论与共享点赞」）；本机会记住你是否已赞，防止重复点。未配置 Supabase 时，退回到只保存在当前浏览器里的旧行为（`likes` 作为初始点赞数）。角色、锁定状态和深浅色偏好仍保存在当前浏览器中。
+- 在首页或文章页点爱心，当前角色会捧着爱心在按钮上方出现约 1.1 秒。再点取消点赞。配置 Supabase 后，点赞数是全站共享的（见下文「评论与共享点赞」）；本机会记住你是否已赞，防止重复点。未配置 Supabase 时，退回到只保存在当前浏览器里的旧行为（`likes` 作为初始点赞数）。
 
 ## 改成自己的博客
 
@@ -33,6 +40,8 @@ npm.cmd run dev -- --open
 | --- | --- |
 | 文章、分类、标签和正文 | `content/posts/*.md`（推荐用 Pages CMS 网页后台编辑，见下文「用网页后台写文章」） |
 | 书架、阅读状态和简评 | `src/data/shelf.js` |
+| 标题页开场白、音乐和动画 | `src/data/themes.js` 中每位角色的 `openingLine`；`src/components/StartScreen.jsx` 控制界面和八音盒，`src/index.css` 控制构图、动画和转场 |
+| 标题页立绘、场景和头像 | 独立立绘 `public/images/title-角色ID.webp`；与值日卡、角色面板共用 `scene-角色ID.webp` 和 `avatar-角色ID.webp`。各角色的位置和尺寸在 `src/index.css` 的 `.title-portrait img` 规则中调整 |
 | 角色、问候语、手账批注和配色 | `src/data/themes.js`（`aboutQuotes` 中第一句为开场白，后续台词按点击顺序循环，请为每个角色分别填写） |
 | 站名、页面标题和描述 | `src/useBlog.js` 中的 `SITE_NAME`，以及 `index.html` |
 | 「关于我」的文字、兴趣标签和手账排版 | `src/About.jsx` 和 `src/about.css` |
@@ -44,7 +53,7 @@ npm.cmd run dev -- --open
 
 **新增文章示例（不用后台时）：** 在 `content/posts/` 新建一个 `.md` 文件：顶部用 `---` 包住 frontmatter（`title`、`excerpt`、`date`、`category`、`tags`、`cover` 等），空一行后写正文。正文使用 Markdown：段落之间空一行，`## 小标题` 表示小标题，用三个反引号包住代码块（可在开头写上语言，如 `jsx`）。可参考已有的 `content/posts/1.md`。封面图放入 `public/images/`，并在 `cover` 中填写 `/images/文件名.webp`。分类、归档和搜索会随文章自动更新。
 
-**替换图片示例：** 保留文件名和格式即可。以雪乃为例，横幅人物、头像、背景分别是 `yukino.webp`、`avatar-yukino.webp`、`scene-yukino.webp`，两侧是 `left-yukino.webp` 和 `right-yukino.webp`，点赞贴纸是 `like-yukino.webp`，手账贴纸是 `note-yukino.webp`，光标是 `yukino-normal.png` 和 `yukino-link.png`。图片、字体和图标出处见 [素材清单](./CREDITS.md)。
+**替换图片示例：** 保留文件名和格式即可。以雪乃为例，开屏立绘是 `title-yukino.webp`，值日卡人物、头像、背景分别是 `yukino.webp`、`avatar-yukino.webp`、`scene-yukino.webp`，两侧是 `left-yukino.webp` 和 `right-yukino.webp`，点赞贴纸是 `like-yukino.webp`，手账贴纸是 `note-yukino.webp`，光标是 `yukino-normal.png` 和 `yukino-link.png`。图片、字体和图标出处见 [素材清单](./CREDITS.md)。
 
 ## 部署到 GitHub Pages
 

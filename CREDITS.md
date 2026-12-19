@@ -2,9 +2,9 @@
 
 角色图、书封和动画海报的权利归原作者、出版社、制作委员会等权利人所有。官网及媒体公开展示的图片并非自由授权素材。**公开发布或商用前，请核实使用许可，必要时取得授权或换成自有图片。**
 
-## 角色头像与横幅
+## 角色头像、横幅与动态标题页
 
-人物图经裁剪后用作头像，并与 AniBG 场景合成横幅。下表中的背景许可仅适用于场景本身。
+人物图经裁剪后用作头像，并与 AniBG 场景合成值日卡横幅。动态标题页沿用场景和头像，人物另用四张独立立绘，来源见下方「开屏立绘」。开屏八音盒由 Web Audio 在本地合成。下表中的背景许可仅适用于场景本身。
 
 | 角色 | 人物来源 | 横幅背景 |
 | --- | --- | --- |
@@ -15,6 +15,17 @@
 
 - 雪乃、结衣、伊吕波：©渡 航、小学館／やはりこの製作委員会はまちがっている。完。游戏主视觉另署 ©MAGES.
 - 真昼：©佐伯さん・SBクリエイティブ／アニメ「お隣の天使様」製作委員会
+
+## 开屏立绘
+
+以下四张透明 WebP 来自项目已有的官网宣传图，经过裁剪、去背景或调整朝向后用于标题页，与值日卡和页面两侧的立绘分开保存。
+
+| 角色 | 文件 | 原图 |
+| --- | --- | --- |
+| 雪之下雪乃 | `title-yukino.webp` | [TBS《春物》动画十周年 POP UP SHOP 海报](https://www.tbs.co.jp/anime/oregairu/10th/popup/img/popup_01.jpg) |
+| 椎名真昼 | `title-mahiru.webp` | [《邻家的天使同学》第一季动画官网角色图](https://otonarino-tenshisama.jp/wordpress/wp-content/themes/otonari/images/character-2.png) |
+| 由比滨结衣 | `title-yui.webp` | [TBS《春物》动画十周年主视觉](https://www.tbs.co.jp/anime/oregairu/10th/img/top_img.jpg) |
+| 一色伊吕波 | `title-iroha.webp` | [TBS《春物 完》动画主视觉](https://www.tbs.co.jp/anime/oregairu/img/keyvisual_pc_2.jpg) |
 
 ## 页面两侧立绘
 
