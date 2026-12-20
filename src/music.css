@@ -46,34 +46,80 @@
   transform: translateY(-1px);
 }
 
-/* 唱片舞台区：手账波点 + 角色主题柔光 */
+/* 唱片舞台区：左侧角色柔光渐变 + 右侧动画场景插画融合 */
 .music-stage {
   position: relative;
   display: flex;
   align-items: center;
-  gap: 15px;
-  margin-top: 18px;
-  padding: 14px 15px;
-  border-radius: 15px;
-  border: 1px solid color-mix(in srgb, var(--primary) 18%, transparent);
-  background:
-    radial-gradient(color-mix(in srgb, var(--primary) 14%, transparent) 1px, transparent 1.2px) 0 0 / 13px 13px,
-    linear-gradient(132deg, color-mix(in srgb, var(--haze, var(--soft)) 78%, var(--surface)), color-mix(in srgb, var(--primary) 9%, var(--surface)));
+  gap: 13px;
+  margin-top: 16px;
+  padding: 13px 14px;
+  border-radius: 16px;
+  border: 1px solid color-mix(in srgb, var(--primary) 22%, #fff8f0);
+  background: linear-gradient(
+    115deg,
+    color-mix(in srgb, var(--primary) 22%, #fff8f0),
+    color-mix(in srgb, var(--haze, var(--soft)) 72%, #ffe8c8) 58%,
+    color-mix(in srgb, var(--primary) 16%, var(--surface))
+  );
+  box-shadow: 0 6px 18px -8px color-mix(in srgb, var(--ink) 20%, transparent);
   overflow: hidden;
+  isolation: isolate;
+}
+
+.music-stage-scene {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 58%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% 38%;
+  pointer-events: none;
+  user-select: none;
+  z-index: -2;
+  opacity: .88;
+  mask-image: linear-gradient(90deg, transparent 0%, #000b 32%, #000 72%);
+}
+
+.music-stage-mist {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--haze, var(--soft)) 92%, #fff9f2) 0%,
+    color-mix(in srgb, var(--haze, var(--soft)) 74%, #fff6ec) 44%,
+    color-mix(in srgb, var(--haze, var(--soft)) 18%, transparent) 72%,
+    transparent 100%
+  );
 }
 
 :root[data-mode="dark"] .music-stage {
-  border-color: color-mix(in srgb, var(--primary) 28%, transparent);
-  background:
-    radial-gradient(color-mix(in srgb, var(--primary) 18%, transparent) 1px, transparent 1.2px) 0 0 / 13px 13px,
-    linear-gradient(132deg, color-mix(in srgb, var(--primary) 16%, #162131), #1b2739);
+  border-color: color-mix(in srgb, var(--primary) 30%, #ffffff1a);
+  background: linear-gradient(120deg, color-mix(in srgb, var(--primary) 22%, #182334), #1c283b);
+}
+
+:root[data-mode="dark"] .music-stage-scene {
+  opacity: .56;
+  filter: brightness(.82);
+}
+
+:root[data-mode="dark"] .music-stage-mist {
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, #182334 94%, var(--primary) 6%) 0%,
+    color-mix(in srgb, #182334 78%, var(--primary) 6%) 46%,
+    transparent 82%
+  );
 }
 
 .music-turntable {
   position: relative;
   flex: none;
-  width: 68px;
-  height: 68px;
+  width: 64px;
+  height: 64px;
 }
 
 .music-disc {
@@ -81,13 +127,13 @@
   width: 100%;
   height: 100%;
   border-radius: 50%;
-  padding: 9px;
+  padding: 10px;
   background:
-    repeating-radial-gradient(circle at center, #1e2738 0 2px, #2b364c 2px 3.5px),
-    conic-gradient(from 30deg, #1d2636, #394864, #1d2636, #394864, #1d2636);
+    repeating-radial-gradient(circle at center, #2d221c 0 1.8px, #4e3b30 1.8px 3.2px),
+    conic-gradient(from 40deg, #3c2c24, #b08b69, #3c2c24, #8f6f52, #3c2c24);
   box-shadow:
-    0 0 0 2px color-mix(in srgb, var(--primary) 50%, white),
-    0 6px 16px -4px color-mix(in srgb, var(--ink) 32%, #0d17264d);
+    0 0 0 2px color-mix(in srgb, var(--primary) 35%, #fff5e8),
+    0 6px 14px -4px color-mix(in srgb, var(--ink) 32%, #24191366);
   animation: music-disc-spin 11s linear infinite;
   animation-play-state: paused;
 }
@@ -101,16 +147,16 @@
   height: 100%;
   border-radius: 50%;
   object-fit: cover;
-  border: 1.5px solid #ffffffcc;
+  border: 1.5px solid #fff6e8d9;
 }
 
 .music-disc-core {
   position: absolute;
-  inset: calc(50% - 5px);
+  inset: calc(50% - 4.5px);
   border-radius: 50%;
-  background: var(--surface);
-  border: 2px solid var(--primary);
-  box-shadow: 0 0 0 2px #1c253688;
+  background: #fffaf3;
+  border: 1.8px solid color-mix(in srgb, var(--primary) 75%, #c79a6c);
+  box-shadow: 0 0 0 2px #2c211b77;
 }
 
 /* 复古二次元唱针 */
@@ -220,9 +266,42 @@
   animation-delay: 1.25s;
 }
 
-/* 进度条与音量滑块 */
+/* 进度条（细虚线 + 律动波形 + 四角星滑块）与音量滑块 */
 .music-progress-wrap {
-  margin-top: 15px;
+  margin-top: 16px;
+}
+
+.music-progress-track {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 18px;
+}
+
+.music-wave {
+  position: absolute;
+  left: 16%;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: 2.5px;
+  height: 16px;
+  pointer-events: none;
+  opacity: .52;
+}
+
+.music-wave i {
+  display: block;
+  width: 2px;
+  height: var(--h, 40%);
+  border-radius: 99px;
+  background: linear-gradient(180deg, var(--primary), color-mix(in srgb, var(--primary) 45%, #ffd38c));
+  transform-origin: center;
+}
+
+.music-wave[data-playing="true"] i {
+  animation: music-bar-bounce .9s ease-in-out var(--d, 0s) infinite;
 }
 
 .music-range {
@@ -230,37 +309,85 @@
   -webkit-appearance: none;
   appearance: none;
   width: 100%;
-  height: 5px;
+  height: 4px;
   border-radius: 999px;
-  background: linear-gradient(90deg, var(--primary) var(--pct), color-mix(in srgb, var(--line) 88%, var(--muted) 12%) var(--pct));
+  background: linear-gradient(
+    90deg,
+    var(--primary) 0%,
+    color-mix(in srgb, var(--primary) 62%, #ffd28a) var(--pct),
+    color-mix(in srgb, var(--line) 85%, var(--muted) 15%) var(--pct)
+  );
   outline: none;
   cursor: var(--pointer, pointer);
 }
 
-.music-range::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
+.music-range-progress {
+  position: relative;
+  z-index: 1;
+  background:
+    linear-gradient(90deg, var(--primary), color-mix(in srgb, var(--primary) 58%, #ffd28a)) 0 / var(--pct) 100% no-repeat,
+    repeating-linear-gradient(90deg, color-mix(in srgb, var(--muted) 32%, transparent) 0 3px, transparent 3px 6px);
+  height: 3px;
+}
+
+.music-range-progress::-webkit-slider-thumb {
+  opacity: 0;
+  width: 16px;
+  height: 16px;
+}
+
+.music-range-progress::-moz-range-thumb {
+  opacity: 0;
+  width: 16px;
+  height: 16px;
+}
+
+.music-star-thumb {
+  position: absolute;
+  top: 50%;
   width: 13px;
   height: 13px;
-  border-radius: 50%;
-  background: #fff;
-  border: 2.5px solid var(--primary);
-  box-shadow: 0 1px 5px color-mix(in srgb, var(--primary) 45%, #0003);
+  transform: translate(-50%, -50%) rotate(45deg);
+  border-radius: 3px;
+  background: #fffdf9;
+  border: 2px solid color-mix(in srgb, var(--primary) 72%, #f0b96c);
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--primary) 16%, transparent),
+    0 0 10px color-mix(in srgb, var(--primary) 55%, #ffd28a);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.music-range:not(.music-range-progress)::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  transform: rotate(45deg);
+  background: #fffdf9;
+  border: 2px solid color-mix(in srgb, var(--primary) 72%, #f0b96c);
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--primary) 14%, transparent),
+    0 0 8px color-mix(in srgb, var(--primary) 42%, #ffd28a);
   transition: transform .16s ease, box-shadow .16s ease;
 }
 
-.music-range:hover::-webkit-slider-thumb {
-  transform: scale(1.18);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary) 20%, transparent);
+.music-range:not(.music-range-progress):hover::-webkit-slider-thumb {
+  transform: rotate(45deg) scale(1.16);
+  box-shadow:
+    0 0 0 4px color-mix(in srgb, var(--primary) 22%, transparent),
+    0 0 10px color-mix(in srgb, var(--primary) 55%, #ffd28a);
 }
 
-.music-range::-moz-range-thumb {
-  width: 13px;
-  height: 13px;
-  border-radius: 50%;
-  background: #fff;
-  border: 2.5px solid var(--primary);
-  box-shadow: 0 1px 5px color-mix(in srgb, var(--primary) 45%, #0003);
+.music-range:not(.music-range-progress)::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  transform: rotate(45deg);
+  background: #fffdf9;
+  border: 2px solid color-mix(in srgb, var(--primary) 72%, #f0b96c);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--primary) 42%, #ffd28a);
 }
 
 .music-range:focus-visible {
@@ -310,21 +437,22 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
+  width: 46px;
+  height: 46px;
   border-radius: 50%;
   color: #fff;
-  background: linear-gradient(125deg, var(--primary), var(--ink));
+  background: linear-gradient(135deg, var(--primary), color-mix(in srgb, var(--primary) 52%, #ffd089));
+  border: 2px solid color-mix(in srgb, #fff 88%, var(--primary));
   box-shadow:
-    inset 0 1px 1px #ffffff52,
-    0 5px 14px -2px color-mix(in srgb, var(--primary) 48%, transparent);
+    inset 0 1px 2px #ffffff70,
+    0 6px 16px -3px color-mix(in srgb, var(--primary) 48%, transparent);
 }
 
 .music-play-btn:hover {
-  transform: translateY(-1.5px) scale(1.04);
+  transform: translateY(-1.5px) scale(1.05);
   box-shadow:
-    inset 0 1px 1px #ffffff66,
-    0 7px 18px -2px color-mix(in srgb, var(--primary) 58%, transparent);
+    inset 0 1px 2px #ffffff85,
+    0 8px 20px -2px color-mix(in srgb, var(--primary) 58%, transparent);
 }
 
 /* 音量调节栏 */
@@ -384,22 +512,27 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 7px 9px;
-  border-radius: 11px;
+  padding: 8px 10px;
+  border-radius: 12px;
   font-size: 13px;
   color: var(--body);
-  transition: background-color .18s, color .18s;
+  border: 1px solid color-mix(in srgb, var(--line) 85%, transparent);
+  background: color-mix(in srgb, var(--surface) 88%, var(--haze, var(--soft)) 12%);
+  transition: background-color .18s, color .18s, border-color .18s, box-shadow .18s;
 }
 
 .music-playlist-item:hover {
   background: color-mix(in srgb, var(--primary) 8%, var(--surface));
+  border-color: color-mix(in srgb, var(--primary) 26%, transparent);
   color: var(--accent);
 }
 
 .music-playlist-item[data-active="true"] {
-  background: var(--soft);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--primary) 12%, var(--surface)), color-mix(in srgb, var(--haze, var(--soft)) 62%, var(--surface)));
+  border-color: color-mix(in srgb, var(--primary) 34%, transparent);
   color: var(--accent);
   font-weight: 640;
+  box-shadow: 0 3px 10px -4px color-mix(in srgb, var(--primary) 22%, transparent);
 }
 
 .music-item-select {

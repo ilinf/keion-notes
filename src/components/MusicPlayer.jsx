@@ -60,6 +60,7 @@ export function MusicPanel({ theme, player, panelRef }) {
   } = player
 
   const coverSrc = image(currentTrack?.cover || `avatar-${theme.id}`)
+  const sceneSrc = image(`scene-${theme.id}`)
   const progressPct = duration > 0 ? Math.min(100, (currentTime / duration) * 100) : 0
   const volumePct = (muted ? 0 : volume) * 100
   const shortName = theme.name.split(' ').at(-1)
@@ -96,15 +97,18 @@ export function MusicPanel({ theme, player, panelRef }) {
       </div>
 
       <div className="music-stage" data-playing={playing}>
+        <img className="music-stage-scene" src={sceneSrc} alt="" draggable="false" aria-hidden="true" />
+        <div className="music-stage-mist" aria-hidden="true" />
+
         <div className="music-turntable" aria-hidden="true">
           <div className="music-disc" data-playing={playing}>
             <img src={coverSrc} alt="" draggable="false" />
             <span className="music-disc-core" />
           </div>
           <svg className="music-tonearm" data-playing={playing} viewBox="0 0 28 42" fill="none">
-            <circle cx="20" cy="7" r="5" fill="var(--surface)" stroke="var(--primary)" strokeWidth="2" />
-            <path d="M20 7 L16 25 L8 34" stroke="var(--primary)" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-            <rect x="4.5" y="32" width="6" height="4.5" rx="1.5" transform="rotate(-32 4.5 32)" fill="var(--ink)" />
+            <circle cx="20" cy="7" r="4.5" fill="#fffaf3" stroke="color-mix(in srgb, var(--primary) 75%, #d6b28e)" strokeWidth="1.8" />
+            <path d="M20 7 L16 25 L8 34" stroke="#fff7ec" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+            <rect x="4.5" y="32" width="6" height="4.5" rx="1.5" transform="rotate(-32 4.5 32)" fill="color-mix(in srgb, var(--primary) 80%, #8f6e56)" />
           </svg>
         </div>
 
@@ -132,18 +136,26 @@ export function MusicPanel({ theme, player, panelRef }) {
       </div>
 
       <div className="music-progress-wrap">
-        <input
-          type="range"
-          className="music-range"
-          aria-label="播放进度"
-          min={0}
-          max={duration > 0 ? duration : 100}
-          step={0.1}
-          disabled={!currentTrack || duration <= 0}
-          value={duration > 0 ? Math.min(currentTime, duration) : 0}
-          style={{ '--pct': `${progressPct}%` }}
-          onChange={(event) => seek(Number(event.target.value))}
-        />
+        <div className="music-progress-track">
+          <div className="music-wave" data-playing={playing} aria-hidden="true">
+            {Array.from({ length: 18 }, (_, i) => (
+              <i key={i} style={{ '--h': `${[22, 42, 72, 95, 58, 84, 38, 66, 92, 48, 76, 32, 60, 44, 28, 36, 22, 16][i]}%`, '--d': `${(i % 6) * 0.12}s` }} />
+            ))}
+          </div>
+          <input
+            type="range"
+            className="music-range music-range-progress"
+            aria-label="播放进度"
+            min={0}
+            max={duration > 0 ? duration : 100}
+            step={0.1}
+            disabled={!currentTrack || duration <= 0}
+            value={duration > 0 ? Math.min(currentTime, duration) : 0}
+            style={{ '--pct': `${progressPct}%` }}
+            onChange={(event) => seek(Number(event.target.value))}
+          />
+          <span className="music-star-thumb" style={{ left: `${progressPct}%` }} aria-hidden="true" />
+        </div>
         <div className="music-time-row">
           <span>{formatTime(currentTime)}</span>
           <span>{formatTime(duration)}</span>
