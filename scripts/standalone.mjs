@@ -4,7 +4,7 @@ import { dirname, extname, join, resolve, sep } from 'node:path'
 
 const dist = resolve(import.meta.dirname, '../dist')
 const index = join(dist, 'index.html')
-const output = resolve(process.argv[2] || join(dist, '../../轻音与随笔录.html'))
+const output = resolve(process.argv[2] || join(dist, '../../拾音与随笔录.html'))
 const mime = {
   '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg',
   '.woff2': 'font/woff2', '.woff': 'font/woff', '.ttf': 'font/ttf',

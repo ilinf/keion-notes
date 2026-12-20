@@ -2,7 +2,8 @@ import { useEffect, useLayoutEffect, useState } from 'react'
 import { POSTS } from './data/posts'
 import { THEMES } from './data/themes'
 
-export const SITE_NAME = '轻音与随笔录'
+export const SITE_NAME = '拾音与随笔录'
+export const SITE_START_DATE = '2026-07-14'
 export const PAGES = { home: '首页', archive: '文章归档', shelf: '我的书架', about: '关于我' }
 export const CATEGORIES = [...new Set(POSTS.map((post) => post.category))]
 

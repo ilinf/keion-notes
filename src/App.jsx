@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowUp } from 'lucide-react'
 import { Header } from './Header'
 import StartScreen from './components/StartScreen'
 import { MusicFileInput, MusicOrb, MusicPanel } from './components/MusicPlayer'
+import { EasterEggLamp, FooterTheater, MarginAmbiance, SiteHeartbeat } from './components/SidebarExtras'
 import { Banner, SideArt, ThemePanel } from './Characters'
 import { PostList, Reader, Archive } from './Posts'
 import { About } from './About'
 import { Bookshelf, ReadingNow } from './Library'
 import { useMusicPlayer } from './hooks/useMusicPlayer'
-import { SITE_NAME, useBlog } from './useBlog'
+import { useBlog } from './useBlog'
 
 function initialScreen() {
   try { return sessionStorage.getItem('blog_entered') === 'true' ? 'blog' : 'title' }
@@ -54,6 +54,7 @@ export default function App() {
         leaving={screen === 'entering'} onEnter={enterBlog} onFinish={() => setScreen('blog')} />}
       <a href="#main" className="skip-link" onClick={(event) => { event.preventDefault(); document.getElementById('main').focus() }}>跳到正文</a>
       <Header theme={characters.theme} page={page} dark={dark} setDark={setDark} onShowTitle={() => setScreen('title')} />
+      <MarginAmbiance />
       <SideArt theme={characters.theme} />
       <main className="frame" id="main" tabIndex={-1}>
         {page !== 'post' && <Banner {...characters} />}
@@ -69,15 +70,14 @@ export default function App() {
             <ThemePanel {...characters} />
             {page !== 'shelf' && <ReadingNow />}
             <MusicPanel theme={characters.theme} player={player} panelRef={musicPanelRef} />
+            <SiteHeartbeat />
+            <EasterEggLamp theme={characters.theme} />
           </aside>
         </div>
       </main>
       <MusicFileInput player={player} />
       <MusicOrb theme={characters.theme} player={player} hidden={screen !== 'blog' || panelVisible} />
-      <footer className="frame flex justify-between items-center">
-        <span>© {new Date().getFullYear()} {SITE_NAME}</span>
-        <button className="inline-flex items-center gap-1" onClick={() => window.scrollTo({top: 0, behavior: 'smooth'})}>回到顶部<ArrowUp size={15}/></button>
-      </footer>
+      <FooterTheater />
     </>
   )
 }

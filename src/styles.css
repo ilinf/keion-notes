@@ -5,10 +5,19 @@
 @import "./cursors.css";
 @import "./index.css";
 @import "./music.css";
+@import "./ambiance.css";
 
 @font-face {
   font-family: "Ma Shan Zheng";
   src: url("../public/fonts/mashanzheng.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Ma Shan Zheng";
+  src: url("../public/fonts/mashanzheng-shi.woff2") format("woff2");
+  unicode-range: U+62FE;
   font-weight: 400;
   font-display: swap;
 }

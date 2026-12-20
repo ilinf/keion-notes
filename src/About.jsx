@@ -69,7 +69,7 @@ export function About({ theme }) {
 
     <div className="about-stories grid list-gap">
       <section className="panel paper">
-        <Chapter number="02" name="MELODY" icon={Headphones}>为什么叫轻音与随笔录？</Chapter>
+        <Chapter number="02" name="MELODY" icon={Headphones}>为什么叫拾音与随笔录？</Chapter>
         <p className="story">我爱听着轻音乐写随笔。再听见熟悉的旋律，就能想起写那篇文章的夜晚，窗户开了多大，手边的茶凉了没有。</p>
         <a className="text-action" href="#/shelf">逛逛我的书架<ArrowRight size={16}/></a>
       </section>

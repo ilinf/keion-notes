@@ -77,7 +77,7 @@ export function MusicPanel({ theme, player, panelRef }) {
     <section
       ref={panelRef}
       className={`panel side-panel music-panel${dragging ? ' is-dragging' : ''}`}
-      aria-label="轻音唱片机"
+      aria-label="拾音唱片机"
       onDragOver={(event) => { event.preventDefault(); setDragging(true) }}
       onDragLeave={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget)) setDragging(false)
@@ -85,7 +85,7 @@ export function MusicPanel({ theme, player, panelRef }) {
       onDrop={handleDrop}
     >
       <div className="flex items-center justify-between">
-        <h2 className="panel-title"><Disc3 />轻音唱片机</h2>
+        <h2 className="panel-title"><Disc3 />拾音唱片机</h2>
         <button
           type="button"
           className="text-action music-import-btn"
