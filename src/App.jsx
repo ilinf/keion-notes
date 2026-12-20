@@ -1,11 +1,13 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ArrowUp } from 'lucide-react'
 import { Header } from './Header'
 import StartScreen from './components/StartScreen'
+import { MusicFileInput, MusicOrb, MusicPanel } from './components/MusicPlayer'
 import { Banner, SideArt, ThemePanel } from './Characters'
 import { PostList, Reader, Archive } from './Posts'
 import { About } from './About'
 import { Bookshelf, ReadingNow } from './Library'
+import { useMusicPlayer } from './hooks/useMusicPlayer'
 import { SITE_NAME, useBlog } from './useBlog'
 
 function initialScreen() {
@@ -15,6 +17,9 @@ function initialScreen() {
 
 export default function App() {
   const { route, characters, dark, setDark } = useBlog()
+  const player = useMusicPlayer()
+  const musicPanelRef = useRef(null)
+  const [panelVisible, setPanelVisible] = useState(true)
   const [category, setCategory] = useState('全部')
   const [screen, setScreen] = useState(initialScreen)
   const { page, post } = route
@@ -25,6 +30,17 @@ export default function App() {
     const fallback = window.setTimeout(() => setScreen('blog'), 1000)
     return () => window.clearTimeout(fallback)
   }, [screen])
+
+  useEffect(() => {
+    const el = musicPanelRef.current
+    if (!el || !('IntersectionObserver' in window)) return undefined
+    const observer = new IntersectionObserver(
+      ([entry]) => setPanelVisible(entry.isIntersecting),
+      { rootMargin: '-74px 0px -12px 0px', threshold: 0.45 }
+    )
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [page])
 
   function enterBlog() {
     try { sessionStorage.setItem('blog_entered', 'true') }
@@ -52,9 +68,12 @@ export default function App() {
           <aside className="grid list-gap min-w-0">
             <ThemePanel {...characters} />
             {page !== 'shelf' && <ReadingNow />}
+            <MusicPanel theme={characters.theme} player={player} panelRef={musicPanelRef} />
           </aside>
         </div>
       </main>
+      <MusicFileInput player={player} />
+      <MusicOrb theme={characters.theme} player={player} hidden={screen !== 'blog' || panelVisible} />
       <footer className="frame flex justify-between items-center">
         <span>© {new Date().getFullYear()} {SITE_NAME}</span>
         <button className="inline-flex items-center gap-1" onClick={() => window.scrollTo({top: 0, behavior: 'smooth'})}>回到顶部<ArrowUp size={15}/></button>

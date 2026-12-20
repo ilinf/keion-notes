@@ -31,6 +31,7 @@ npm.cmd run dev -- --open
 - 戳一戳「关于我」中的 Q 版贴纸，或让贴纸按钮获得焦点后按回车或空格，就能切换专属台词。切换角色时会显示新角色的开场白。
 - 默认在首页、文章归档、我的书架和关于我之间切换时自动换角色。打开文章或返回列表会保留当前角色。关闭「切换页面时自动换角色」即可锁定，锁定后仍可手动选择。
 - 在首页或文章页点爱心，当前角色会捧着爱心在按钮上方出现约 1.1 秒。再点取消点赞。配置 Supabase 后，点赞数是全站共享的（见下文「评论与共享点赞」）；本机会记住你是否已赞，防止重复点。未配置 Supabase 时，退回到只保存在当前浏览器里的旧行为（`likes` 作为初始点赞数）。
+- 右侧边栏底部的「轻音唱片机」可在站内所有页面持续播放音乐，切换页面或主题不会中断。点击「导入音乐」（或将音频文件拖入面板）即可选择本地音频试听并保存在当前浏览器中；当侧边栏播放器滚出屏幕可视区域时，右下角会自动浮现二次元音乐球，鼠标悬停（或触屏点击）即可展开切换上一首、暂停/播放和下一首。
 
 ## 改成自己的博客
 
@@ -49,6 +50,7 @@ npm.cmd run dev -- --open
 | 横幅和两侧立绘 | `public/images/` 中的图片，`src/Characters.jsx` 和 `src/banner.css` 中的布局 |
 | Q 版光标 | `src/cursors/` 中的 8 张 PNG；`src/cursors.css` 设置普通和可点击状态 |
 | 点赞和「关于我」的 Q 版贴纸 | `public/images/like-角色ID.webp`（捧心款）和 `public/images/note-角色ID.webp`（互动款） |
+| 站内音乐歌单与播放器 | 音频放入 `public/music/`，在 `src/data/music.js` 配置曲目；界面和悬浮球在 `src/components/MusicPlayer.jsx`、`src/music.css` |
 | 页面样式和文章排版 | `src/styles.css`、`src/journal.css` |
 
 **新增文章示例（不用后台时）：** 在 `content/posts/` 新建一个 `.md` 文件：顶部用 `---` 包住 frontmatter（`title`、`excerpt`、`date`、`category`、`tags`、`cover` 等），空一行后写正文。正文使用 Markdown：段落之间空一行，`## 小标题` 表示小标题，用三个反引号包住代码块（可在开头写上语言，如 `jsx`）。可参考已有的 `content/posts/1.md`。封面图放入 `public/images/`，并在 `cover` 中填写 `/images/文件名.webp`。分类、归档和搜索会随文章自动更新。
