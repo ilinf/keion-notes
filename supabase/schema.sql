@@ -9,6 +9,10 @@ create table if not exists public.post_likes (
 
 alter table public.post_likes enable row level security;
 
+-- 允许匿名访客和已登录用户读取点赞数（写入仍只能通过下面的 RPC）。
+grant usage on schema public to anon, authenticated;
+grant select on public.post_likes to anon, authenticated;
+
 drop policy if exists "allow public read likes" on public.post_likes;
 create policy "allow public read likes"
   on public.post_likes for select
