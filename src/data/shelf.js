@@ -1,56 +1,60 @@
-export const SHELF = [
-  {
-    id: 1,
-    title: '我的青春恋爱物语果然有问题。',
-    type: '轻小说',
-    creator: '渡航',
-    status: '重温中',
-    note: '第一次读的时候，忙着把八幡的吐槽抄进本子。这回翻到最后一卷，反倒把那几段谁都没把话说明白的对话读了两遍。',
-    url: 'https://www.shogakukan.co.jp/books/09451781',
-  },
-  {
-    id: 2,
-    title: '邻家的天使同学',
-    type: '漫画',
-    creator: '佐伯さん · 芝田わん',
-    status: '在读',
-    note: '周和真昼坐在沙发两端的那几格，我总要多看一会儿。前几页还在客客气气地还饭盒，转眼就开始商量明天吃什么了。',
-    url: 'https://magazine.jp.square-enix.com/top/comics/detail/9784757580169/',
-  },
-  {
-    id: 3,
-    title: '冰菓',
-    type: '动画',
-    creator: '京都动画',
-    status: '看完',
-    note: '看完校庆那几集，我做饭的时候还在哼片尾曲。要是哪天能去高山走走，想先去看看奉太郎每天骑车路过的那座桥。',
-    url: 'https://www.kyotoanimation.co.jp/works/hyouka/',
-  },
-  {
-    id: 4,
-    title: '夏目友人帐',
-    type: '漫画',
-    creator: '绿川幸',
-    status: '在读',
-    note: '睡前只读一话。最喜欢夏目在外面跑了一整天，推开家门，听到塔子阿姨叫他吃饭的那一刻。读到这里就能安心关灯了。',
-    url: 'https://www.hakusensha.co.jp/comicslist/74365/',
-  },
-  {
-    id: 5,
-    title: '葬送的芙莉莲',
-    type: '漫画',
-    creator: '山田钟人 · 阿部司',
-    status: '已读',
-    note: '读完第一卷，往前翻了几页，重新算了一遍那场流星雨隔了多少年。后来每次看到辛美尔出场，都忍不住把那一页翻得慢些。',
-    url: 'https://www.shogakukan.co.jp/books/09850180',
-  },
-  {
-    id: 6,
-    title: '吹响吧！上低音号',
-    type: '动画',
-    creator: '京都动画',
-    status: '重温中',
-    note: '第一次看合奏只顾着听旋律，这次戴上耳机，才听清开场前的吸气声和按键声。明明知道比赛结果，手心还是跟着冒汗。',
-    url: 'https://anime-eupho.com/',
-  },
-];
+// 书架条目存放在 content/shelf/*.md，可在 Pages CMS 网页后台增删改与切换阅读状态。
+import { parse as parseYaml } from 'yaml'
+
+const files = import.meta.glob('/content/shelf/*.md', {
+  eager: true,
+  query: '?raw',
+  import: 'default',
+})
+
+function parseDocument(raw) {
+  const match = /^\uFEFF?---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/.exec(raw)
+  if (!match) return { data: {}, body: raw }
+  let data = {}
+  try {
+    data = parseYaml(match[1]) ?? {}
+  } catch (error) {
+    console.warn('书架 frontmatter 解析失败：', error)
+  }
+  return { data, body: match[2] }
+}
+
+const seenIds = new Set()
+
+function uniqueId(id) {
+  let result = id
+  let suffix = 2
+  while (seenIds.has(result)) result = `${id}-${suffix++}`
+  seenIds.add(result)
+  return result
+}
+
+export const SHELF = Object.entries(files)
+  .map(([path, raw]) => {
+    const { data, body: rawBody } = parseDocument(raw)
+    const slug = path.split('/').pop().replace(/\.md$/i, '')
+    const rawId = data.id !== undefined && data.id !== null && String(data.id).trim() !== ''
+      ? String(data.id).trim()
+      : slug
+    const id = uniqueId(rawId)
+    const rawOrder = data.order !== undefined && data.order !== null && String(data.order).trim() !== ''
+      ? Number(data.order)
+      : 0
+    const order = Number.isFinite(rawOrder) ? rawOrder : 0
+    const cover = String(data.cover ?? '').trim()
+      || (['1', '2', '3', '4', '5', '6'].includes(id) ? `/images/shelf-${id}.webp` : '/images/post-3.webp')
+
+    return {
+      id,
+      slug,
+      order,
+      title: String(data.title ?? slug).trim(),
+      type: String(data.type ?? '图书').trim() || '图书',
+      creator: String(data.creator ?? '').trim(),
+      status: String(data.status ?? '在读').trim() || '在读',
+      note: String(data.note ?? '').trim() || rawBody.trim(),
+      url: String(data.url ?? '').trim(),
+      cover,
+    }
+  })
+  .sort((a, b) => (a.order !== b.order ? a.order - b.order : b.slug.localeCompare(a.slug)))

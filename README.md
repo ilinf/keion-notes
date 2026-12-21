@@ -40,7 +40,7 @@ npm.cmd run dev -- --open
 | 想修改 | 编辑位置 |
 | --- | --- |
 | 文章、分类、标签和正文 | `content/posts/*.md`（推荐用 Pages CMS 网页后台编辑，见下文「用网页后台写文章」） |
-| 书架、阅读状态和简评 | `src/data/shelf.js` |
+| 书架、阅读状态和简评 | `content/shelf/*.md`（可在 Pages CMS 网页后台增删改，构建时由 `src/data/shelf.js` 自动读取） |
 | 标题页开场白、音乐和动画 | `src/data/themes.js` 中每位角色的 `openingLine`；`src/components/StartScreen.jsx` 控制界面和八音盒，`src/index.css` 控制构图、动画和转场 |
 | 标题页立绘、场景和头像 | 独立立绘 `public/images/title-角色ID.webp`；与值日卡、角色面板共用 `scene-角色ID.webp` 和 `avatar-角色ID.webp`。各角色的位置和尺寸在 `src/index.css` 的 `.title-portrait img` 规则中调整 |
 | 角色、问候语、手账批注和配色 | `src/data/themes.js`（`aboutQuotes` 中第一句为开场白，后续台词按点击顺序循环，请为每个角色分别填写） |
@@ -96,17 +96,15 @@ npm.cmd run dev -- --open
 
 > anon public key 本来就是给浏览器端使用的公开密钥，配合 RLS（只允许读取、写入只能走受控 RPC）可以安全地暴露。千万不要把 `service_role` key 放进前端。新文章第一次被点赞时会自动在 `post_likes` 中新建一行。
 
-## 用网页后台写文章（Pages CMS）
+## 用网页后台管理文章与书架（Pages CMS）
 
-文章现在是 `content/posts/` 下的 Markdown 文件，仓库根目录的 `.pages.yml` 告诉 Pages CMS 如何编辑它们。不需要在本地安装任何东西，打开 <https://app.pagescms.org> 就能写文章：
+文章存放在 `content/posts/`，书架作品存放在 `content/shelf/`，仓库根目录的 `.pages.yml` 已同时配置好这两个栏目。不需要在本地安装任何东西，打开 <https://app.pagescms.org> 就能在线管理：
 
 1. 用 GitHub 账号登录 `app.pagescms.org`。
 2. 按页面提示安装 Pages CMS 的 GitHub App，并选择仓库 `ilinf/keion-notes`（只授权这一个仓库即可）。
-3. 进入仓库后打开「文章」，可以编辑已有文章，或点击新建：
-   - **标题、摘要、发布日期、分类、标签** 直接填写；分类为固定四项，标签可随时增减。
-   - **封面图**：上传后自动保存到 `public/images/`，并写入文章。
-   - **正文**：使用富文本 / Markdown 编辑器，支持小标题（`##`）、加粗、列表、链接和代码块。
-   - **编号**：可留空（会按文件名生成链接）；想保留短链接时，填一个未使用的数字（例如 `7`）。
+3. 进入仓库后左侧有 **「文章」** 和 **「我的书架」** 两个栏目：
+   - **文章**：填写标题、摘要、发布日期、分类、标签、封面图和 Markdown 正文；编号可留空。
+   - **我的书架**：可随时新增、删除书目，或点开已有作品修改**阅读状态**（`在读` / `在追` / `重温中` / `想看` / `已读` / `看完`，前三种会自动出现在右侧「最近在看」）、作品类型、封面图、简评与官网链接。
 4. 点击 **Save** 保存后，Pages CMS 会自动把修改提交到 `main` 分支，GitHub Actions 随即重新构建并发布，约 1 分钟后访问 <https://ilinf.github.io/keion-notes/> 即可看到新文章。
 
 > 首次使用 Pages CMS 时，GitHub 会要求你授权 Pages CMS 的 GitHub App（权限仅限你选择的本仓库）。这是 GitHub 侧的账号授权，只能由你本人完成。

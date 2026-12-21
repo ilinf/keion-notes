@@ -55,3 +55,65 @@ content:
         label: 正文
         type: rich-text
         required: true
+
+  - name: shelf
+    label: 我的书架
+    type: collection
+    path: content/shelf
+    view:
+      fields: [cover, title, type, status]
+      primary: title
+    fields:
+      - name: id
+        label: 编号
+        type: number
+        description: 可选。书架定位编号（例如 `7`），留空会按文件名自动生成；**不要与已有条目重复**。
+      - name: order
+        label: 排序序号
+        type: number
+        description: 可选。数字越小越靠前；留空默认排在最上方（优先进入右侧「最近在看」）。
+      - name: title
+        label: 作品名称
+        type: string
+        required: true
+      - name: type
+        label: 作品类型
+        type: select
+        required: true
+        options:
+          values:
+            - 轻小说
+            - 漫画
+            - 动画
+            - 图书
+            - 游戏
+      - name: status
+        label: 阅读状态
+        type: select
+        required: true
+        description: 状态为「在读」「在追」或「重温中」的作品会自动出现在右侧栏「最近在看」（最多展示前 3 部）。
+        options:
+          values:
+            - 在读
+            - 在追
+            - 重温中
+            - 想看
+            - 已读
+            - 看完
+      - name: creator
+        label: 作者 / 制作方
+        type: string
+        required: true
+        description: 例如 `渡航`、`京都动画`。
+      - name: cover
+        label: 封面图
+        type: image
+        description: 建议使用竖版书封或海报，上传后自动保存到 `public/images`。
+      - name: note
+        label: 简评与随感
+        type: text
+        required: true
+      - name: url
+        label: 作品链接
+        type: string
+        description: 可选。填写官网、豆瓣或 Bangumi 网址，留空则不显示外链按钮。

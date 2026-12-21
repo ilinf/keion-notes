@@ -23,10 +23,16 @@ function usePreference(key, initial, storage = 'localStorage') {
   return [value, setValue]
 }
 
+function safeDecode(text) {
+  try { return decodeURIComponent(text) }
+  catch { return text }
+}
+
 function getRoute() {
-  const [, page, id] = location.hash.split('/')
-  const post = page === 'post' && POSTS.find((entry) => String(entry.id) === id)
-  const bookId = page === 'shelf' && id ? Number(id) : null
+  const [, page, rawId] = location.hash.split('/')
+  const id = rawId ? safeDecode(rawId) : null
+  const post = page === 'post' && id && POSTS.find((entry) => String(entry.id) === id)
+  const bookId = page === 'shelf' && id ? id : null
   return { page: post ? 'post' : Object.hasOwn(PAGES, page) ? page : 'home', post, bookId }
 }
 
